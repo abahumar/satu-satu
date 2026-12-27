@@ -1,6 +1,6 @@
-import { AWAL, GAMBAR, HURUF, PERKATAAN, TEPUK, kocok, pilih1, pilihanKata } from '../kandungan.js';
+import { AWAL, AYAT, GAMBAR, PERKATAAN, TEPUK, hurufSetakat, kocok, pilih1, pilihanKata, sukuSetakat } from '../kandungan.js';
 import { el, papar, pilih, susun, svgKata, tunggu } from '../skrin.js';
-const gambar = w => `<span class="gambar">${GAMBAR[w]}</span>`, hurufLain = (c, n) => kocok(HURUF.filter(h => h !== c)).slice(0, n);
+const gambar = w => `<span class="gambar">${GAMBAR[w]}</span>`, hurufLain = (c, n) => kocok(hurufSetakat(c).filter(h => h !== c)).slice(0, n);
 const seiring = (x, a) => (x === 'ba' && a.includes('bi')) || (x === 'bi' && a.includes('ba'));
 const kad = c => ({ html: svgKata(c), label: c });
 
@@ -41,14 +41,26 @@ async function suku(s, ctx) {
   }
   if (!ctx.ajar && ctx.giliran % 2) return susun(ctx, { tanya: ['arahan:susun', k], kepingan: [...s].map(kad), gangguan: hurufLain(s[0], 4).filter(x => !s.includes(x)).slice(0, 1).map(kad) });
   // ba dan bi tidak dipaparkan bersebelahan.
-  const lain = []; for (const x of kocok(['ma', 'mi', 'mu', 'ba', 'bi', 'bu'].filter(x => x !== s && (x[0] === s[0] || x[1] === s[1])))) if (lain.length < 2 && !seiring(x, [s, ...lain])) lain.push(x);
+  const lain = []; for (const x of kocok(sukuSetakat(s).filter(x => x !== s && (x[0] === s[0] || x[1] === s[1])))) if (lain.length < 2 && !seiring(x, [s, ...lain])) lain.push(x);
   return pilih(ctx, { tanya: ['arahan:cariSuku', k], pilihan: kocok([s, ...lain]).map(x => ({ ...kad(x), betul: x === s })) });
 }
 async function kata(w, ctx) {
   const { suku: bahagian } = PERKATAAN[w], klip = bahagian.map(s => (s.length > 1 ? 'suku:' : 'bunyi:') + s);
   if (ctx.ajar) { papar(ctx, el('div', 'ajar perkataan', `<div class="cantum">${bahagian.map(s => `<span>${svgKata(s)}</span>`).join('')}</div>${gambar(w)}`)); await ctx.sebut(['arahan:iniPerkataan', klip[0], 350, klip[1], 500, 'kata:' + w]); await tunggu(600); }
-  if (!ctx.ajar && ctx.giliran % 2) return susun(ctx, { tanya: ['arahan:susun', 'kata:' + w], atas: gambar(w), kepingan: bahagian.map(kad), gangguan: kocok(['ma', 'mi', 'ba', 'bi', 'bu'].filter(s => !bahagian.includes(s) && !seiring(s, bahagian))).slice(0, 1).map(kad) });
+  if (!ctx.ajar && ctx.giliran % 2) return susun(ctx, { tanya: ['arahan:susun', 'kata:' + w], atas: gambar(w), kepingan: bahagian.map(kad), gangguan: kocok(sukuSetakat(w).filter(s => !bahagian.includes(s) && !seiring(s, bahagian))).slice(0, 1).map(kad) });
   // Perkataan dipaparkan tanpa disebut: anak mesti membacanya sendiri.
   return pilih(ctx, { tanya: 'arahan:baca', atas: svgKata(w, { kelas: 'besar' }), kelas: 'bergambar', pilihan: pilihanKata(w).map(x => ({ html: gambar(x), label: x, betul: x === w })) });
 }
-export default { tepuk: (n, c) => tepuk(+n, c), awal, huruf, suku, kata };
+const cerita = a => `<span class="gambar cerita">${AYAT[a].map(w => GAMBAR[w]).join('')}</span>`;
+async function ayat(a, ctx) {
+  const kata = AYAT[a], baris = el('div', 'ayat', kata.map(w => `<span>${svgKata(w)}</span>`).join(''));
+  if (ctx.ajar) {
+    const k = el('div', 'ajar perkataan'); k.append(baris); papar(ctx, k); if (!await ctx.sebut('arahan:iniPerkataan')) return false;
+    for (const [i, w] of kata.entries()) { baris.children[i].classList.add('sebut'); const terus = await ctx.sebut(['kata:' + w, 250]); baris.children[i].classList.remove('sebut'); if (!terus) return false; }
+    k.insertAdjacentHTML('beforeend', cerita(a)); await ctx.sebut([300, 'ayat:' + a]); await tunggu(700);
+  }
+  if (!ctx.ajar && ctx.giliran % 2) return susun(ctx, { tanya: ['arahan:susunAyat', 'ayat:' + a], kepingan: kata.map(kad), gangguan: [kad(pilih1(['bumi', 'kaki', 'kuku']))] });
+  // Ayat dipaparkan tanpa disebut: anak mesti membacanya sendiri.
+  return pilih(ctx, { tanya: 'arahan:bacaAyat', atas: baris, kelas: 'bergambar', pilihan: kocok(Object.keys(AYAT)).map(x => ({ html: cerita(x), label: AYAT[x].join(' '), betul: x === a })) });
+}
+export default { tepuk: (n, c) => tepuk(+n, c), awal, huruf, suku, kata, ayat };

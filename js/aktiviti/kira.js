@@ -1,5 +1,6 @@
 import { kocok, pilih1 } from '../kandungan.js'; import { el, kadTitik, papar, pilih, svgKata, taburan, tunggu } from '../skrin.js';
-const BENDA = ['🍎', '🐟', '🥭', '🌼', '🐤', '⭐'], pilihanN = (n, maks) => { const c = []; for (let i = 1; i <= maks; i++) if (i !== n) c.push(i); c.sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || Math.random() - .5); return kocok([n, c[0], c[1]]); };
+const BENDA = ['🍎', '🐟', '🥭', '🌼', '🐤', '⭐'], pilihanN = (n, maks) => { const c = []; for (let i = n ? 1 : 0; i <= maks; i++) if (i !== n) c.push(i); c.sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || Math.random() - .5); return kocok([n, c[0], c[1]]); };
+const had = n => n > 5 ? 10 : 5;
 const kadN = (n, x) => ({ html: kadTitik(x), label: `${x} titik`, betul: x === n });
 
 async function nampak(n, ctx) {
@@ -13,7 +14,7 @@ async function bilang(n, ctx) {
   const t = taburan(pilih1(BENDA), n, 'button'), b = [...t.children]; let k = 0;
   papar(ctx, t); ctx.arah(() => ctx.sebut('arahan:bilang'));
   await new Promise(res => b.forEach((x, i) => { x.setAttribute('aria-label', `Benda ${i + 1}`); x.onclick = async () => { if (x.disabled) return; x.disabled = true; x.classList.add('dibilang'); ctx.disentuh(); const akhir = ++k === n, s = ctx.sebut('n:' + k); if (akhir) { await s; await tunggu(400); res(); } }; }));
-  return pilih(ctx, { tanya: 'arahan:berapa', atas: t, pilihan: pilihanN(n, 5).map(x => kadN(n, x)) });
+  return pilih(ctx, { tanya: 'arahan:berapa', atas: t, pilihan: pilihanN(n, had(n)).map(x => kadN(n, x)) });
 }
 async function banding(jenis, ctx) {
   let semua = true;
@@ -29,8 +30,8 @@ async function banding(jenis, ctx) {
   return semua;
 }
 async function angka(n, ctx) {
-  if (ctx.ajar) { const a = el('div', 'ajar', svgKata(n, { kelas: 'besar' })); a.append(taburan(pilih1(BENDA), n)); papar(ctx, a); await ctx.sebut(['arahan:iniAngka', 'n:' + n, 500, 'n:' + n]); await tunggu(500); }
-  if (!ctx.ajar && ctx.giliran % 2) return pilih(ctx, { tanya: 'arahan:cariBanyak', atas: svgKata(n, { kelas: 'besar' }), pilihan: pilihanN(n, 5).map(x => kadN(n, x)) });
-  return pilih(ctx, { tanya: ['arahan:cariAngka', 'n:' + n], pilihan: pilihanN(n, 5).map(x => ({ html: svgKata(x), label: String(x), betul: x === n })) });
+  if (ctx.ajar) { const a = el('div', 'ajar', svgKata(n, { kelas: 'besar' })); a.append(n ? taburan(pilih1(BENDA), n) : el('div', 'kosong')); papar(ctx, a); await ctx.sebut(['arahan:iniAngka', 'n:' + n, 500, n ? 'n:' + n : 'arahan:tiada', ...(n ? [] : [300, 'n:0'])]); await tunggu(500); }
+  if (!ctx.ajar && ctx.giliran % 2) return pilih(ctx, { tanya: 'arahan:cariBanyak', atas: svgKata(n, { kelas: 'besar' }), pilihan: pilihanN(n, had(n)).map(x => kadN(n, x)) });
+  return pilih(ctx, { tanya: ['arahan:cariAngka', 'n:' + n], pilihan: pilihanN(n, had(n)).map(x => ({ html: svgKata(x), label: String(x), betul: x === n })) });
 }
 export default { nampak: (n, c) => nampak(+n, c), bilang: (n, c) => bilang(+n, c), banding, angka: (n, c) => angka(+n, c) };

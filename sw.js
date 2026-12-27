@@ -1,5 +1,5 @@
 // Rangkaian dahulu supaya versi baharu diterima; salinan simpanan digunakan bila tiada internet.
-const STOR = 'satu-satu-1';
+const STOR = 'satu-satu-2';
 const FAIL = ['./', 'index.html', 'css/gaya.css', 'manifest.webmanifest', 'ikon/ikon.svg', 'ikon/ikon-180.png', 'ikon/ikon-512.png', 'audio/manifest.json',
   ...['app', 'garisan', 'ibubapa', 'jadual', 'kandungan', 'klip', 'lukisan', 'rakaman', 'sesi', 'simpan', 'skrin', 'suara', 'aktiviti/baca', 'aktiviti/kira', 'aktiviti/tulis'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil((async () => {

@@ -1,6 +1,6 @@
 # Satu-Satu
 
-App 3M untuk anak di rumah: sesi berpandu kira-kira 10 minit sehari. Versi ini mengandungi Tahap 1.
+App 3M untuk anak di rumah: sesi berpandu kira-kira 10 minit sehari. Versi ini mengandungi Tahap 1 dan 2.
 
 ## Buka pada Mac ini
 
@@ -13,7 +13,7 @@ Kemudian buka http://localhost:8437
 ## Suara ElevenLabs
 
 1. Salin `.env.contoh` kepada `.env`, kemudian isi kunci API dan ID suara anda.
-2. `node tools/jana-suara.mjs --ujian` menjana 13 klip ujian.
+2. `node tools/jana-suara.mjs --ujian` menjana bunyi huruf, suku kata dan dua klip ujian.
 3. Dalam app, tekan lama "Ibu bapa", buka **Suara**, dengar dan luluskan.
 4. `node tools/jana-suara.mjs --semua` menjana baki klip.
 
