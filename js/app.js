@@ -79,9 +79,10 @@ async function langkah() {
   s.di = { langkah: no + 1, soalan: 0 }; simpan(); rumah(no);
 }
 function luar(L) {
-  const a = LUAR[L.aktiviti], siap = el('button', 'siap', '✓'), k = el('div', 'luar', `<span class="gambar">${a.gambar}</span><p>${a.teks}</p>`); siap.setAttribute('aria-label', 'Sudah buat'); k.append(siap);
-  siap.onclick = () => { const s = K.data.sesi; siap.disabled = true; s.siap = true; K.data.kiraanSesi++; K.data.sejarah = [...K.data.sejarah.filter(t => t !== s.tarikh), s.tarikh]; simpan(); rumah(4); };
-  skrin('luar-skrin', k); suara.sebut('arahan:luar');
+  const a = LUAR[L.aktiviti % LUAR.length], k = el('section', 'luar', `<p class="untuk">Untuk ibu atau ayah: buat bersama anak, kira-kira 1 minit</p><span class="gambar">${a.gambar}</span><h1>${a.tajuk}</h1><ol>${a.langkah.map(l => `<li>${l}</li>`).join('')}</ol>`);
+  const siap = el('button', 'siap-luar', 'Sudah buat'), langkau = el('button', 'langkau', 'Langkau hari ini'), b = el('div', 'luar-butang'); b.append(siap, langkau); k.append(b);
+  const tamat = () => { const s = K.data.sesi; siap.disabled = langkau.disabled = true; s.siap = true; K.data.kiraanSesi++; K.data.sejarah = [...K.data.sejarah.filter(t => t !== s.tarikh), s.tarikh]; simpan(); rumah(4); };
+  siap.onclick = langkau.onclick = tamat; skrin('luar-skrin', k); suara.sebut('arahan:luar');
 }
 function bukuSaya() {
   const tutup = el('button', 'bulat', IKON.rumah), isi = el('div', 'buku'); tutup.setAttribute('aria-label', 'Balik'); tutup.onclick = () => rumah();

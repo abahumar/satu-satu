@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { ITEM, PERKATAAN, SEMAKAN, HURUF, pilihanKata, GAMBAR, AWAL } from '../js/kandungan.js';
+import { ITEM, PERKATAAN, SEMAKAN, HURUF, pilihanKata, GAMBAR, AWAL, LUAR } from '../js/kandungan.js';
 import { KLIP, UJIAN } from '../js/klip.js'; import { BENTUK } from '../js/garisan.js';
 const ada = new Set(ITEM.map(i => i.id));
 test('perkataan bacaan hanya guna huruf yang sudah diajar', () => {
@@ -27,4 +27,7 @@ test('gambar bunyi awal betul dan mempunyai klip', () => {
 test('setiap huruf dan angka ada bentuk tulisan; 13 klip ujian', () => {
   for (const c of [...HURUF, ...'12345']) assert.ok(BENTUK[c], c);
   assert.equal(UJIAN.length, 13); for (const c of UJIAN) assert.ok(KLIP[c], c);
+});
+test('aktiviti bersama ibu bapa: ada tajuk dan 3 langkah pendek', () => {
+  for (const a of LUAR) { assert.ok(a.gambar && a.tajuk); assert.equal(a.langkah.length, 3); for (const l of a.langkah) assert.ok(l.length <= 95, l); }
 });

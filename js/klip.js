@@ -21,7 +21,7 @@ const A = {
   salahMula: 'Mula di titik hijau.', salahArah: 'Ikut arah anak panah.', salahBentuk: 'Ikut garis sampai habis.',
   nampak: 'Tengok cepat! Kemudian cari yang sama banyak.', bilang: 'Sentuh dan bilang satu-satu.', berapa: 'Ada berapa semuanya?',
   lebih: 'Yang mana lebih banyak?', kurang: 'Yang mana lebih sedikit?', sama: 'Cari yang sama banyak.', iniAngka: 'Ini angka', cariAngka: 'Cari angka', cariBanyak: 'Cari yang sama dengan angka ini.',
-  luar: 'Tutup skrin sekejap. Panggil ibu atau ayah.', tamat: 'Tamat untuk hari ini. Jumpa esok!', bukuKosong: 'Buku ini masih kosong. Perkataan yang awak kuasai akan masuk ke sini.',
+  luar: 'Panggil ibu atau ayah. Jom main bersama!', tamat: 'Tamat untuk hari ini. Jumpa esok!', bukuKosong: 'Buku ini masih kosong. Perkataan yang awak kuasai akan masuk ke sini.',
 };
 for (const [k, v] of Object.entries(A)) t('arahan:' + k, 'arahan', v);
 

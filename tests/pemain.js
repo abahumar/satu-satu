@@ -10,7 +10,7 @@ export async function lukis(c, ubah = p => p, jari = 7) {
 export async function main({ had = 90000 } = {}) {
   pantas(); const tamat = Date.now() + had; let dahulu = '', tulisan = null;
   while (Date.now() < tamat) {
-    const mula = app.querySelector('.mula-besar'), siap = app.querySelector('.siap:not([hidden]):not(:disabled)'), gendang = app.querySelector('button.gendang'), benda = app.querySelector('button.benda:not(:disabled)'), svg = app.querySelector('.kertas svg');
+    const mula = app.querySelector('.mula-besar'), siap = app.querySelector('.siap:not([hidden]):not(:disabled), .siap-luar:not(:disabled)'), gendang = app.querySelector('button.gendang'), benda = app.querySelector('button.benda:not(:disabled)'), svg = app.querySelector('.kertas svg');
     if (app.querySelector('.buka-buku')) return { selesai: true, log };
     const s = JSON.parse(localStorage['satu-satu']).sesi, q = s.langkah[s.di.langkah].soalan[s.di.soalan], kini = q ? `${q.mod}:${q.id}` : s.langkah[s.di.langkah].jenis; if (kini !== dahulu) { log.push(kini); dahulu = kini; }
     if (mula && !mula.disabled) mula.click(); else if (siap) siap.click(); else if (gendang) gendang.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));

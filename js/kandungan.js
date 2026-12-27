@@ -50,12 +50,13 @@ const kira = [
 export const ITEM = [...baca, ...kira, ...tulis];
 export const CARI = Object.fromEntries(ITEM.map(i => [i.id, i]));
 
+// Aktiviti tanpa skrin. Dibaca oleh ibu bapa, dibuat bersama anak.
 export const LUAR = [
-  { gambar: '🥄', teks: 'Minta anak ambil 3 sudu. Tanya, "Ada berapa semuanya?" Kemudian tambah satu dan tanya lagi.' },
-  { gambar: '👏', teks: 'Sebut nama ahli keluarga dan tepuk bersama mengikut suku kata. Siapa paling banyak tepukan?' },
-  { gambar: '✍️', teks: 'Tulis satu garis atau huruf dengan jari di belakang badan anak. Minta dia teka, kemudian bertukar giliran.' },
-  { gambar: '🔎', teks: 'Cari tiga benda di rumah yang bermula dengan bunyi "b", seperti bola dan baju.' },
-  { gambar: '🍪', teks: 'Letak dua kumpulan biskut atau buah. Tanya yang mana lebih banyak, dan bagaimana dia tahu.' },
-  { gambar: '📖', teks: 'Bacakan satu muka buku cerita. Minta anak ceritakan semula apa yang berlaku dengan ayatnya sendiri.' },
-  { gambar: '🪜', teks: 'Naik tangga atau melangkah sambil membilang satu-satu hingga lima.' },
+  { gambar: '🥄🥄🥄', tajuk: 'Bilang sudu', langkah: ['Ambil 3 batang sudu dan letak di depan anak.', 'Minta anak sentuh setiap sudu sambil membilang: satu, dua, tiga.', 'Tanya, "Ada berapa semuanya?" Jawapannya tiga.'] },
+  { gambar: '👏', tajuk: 'Tepuk nama', langkah: ['Sebut nama anak perlahan-lahan mengikut suku kata.', 'Tepuk tangan sekali bagi setiap suku kata. Contoh: I-bu, dua tepuk.', 'Buat pula dengan nama ahli keluarga yang lain.'] },
+  { gambar: '✍️', tajuk: 'Teka garisan', langkah: ['Lukis satu garis atau bulatan dengan jari di belakang badan anak.', 'Minta anak teka apa yang anda lukis.', 'Tukar giliran. Anak pula melukis di belakang badan anda.'] },
+  { gambar: '🔎', tajuk: 'Cari bunyi b', langkah: ['Sebut "bola" dan "baju". Beritahu anak kedua-duanya bermula dengan bunyi b.', 'Cari bersama satu lagi benda di rumah yang bermula dengan bunyi b.', 'Kalau susah, beri pilihan: "Buku atau kerusi?"'] },
+  { gambar: '🍪', tajuk: 'Mana lebih banyak?', langkah: ['Buat dua kumpulan biskut atau buah: satu ada 2, satu lagi ada 4.', 'Tanya, "Yang mana lebih banyak?"', 'Bilang kedua-dua kumpulan bersama untuk memastikan.'] },
+  { gambar: '📖', tajuk: 'Baca bersama', langkah: ['Pilih satu buku cerita dan bacakan satu muka surat.', 'Tanya, "Apa yang berlaku tadi?"', 'Dengar anak bercerita dengan ayatnya sendiri. Tidak perlu tepat.'] },
+  { gambar: '👣', tajuk: 'Lima langkah', langkah: ['Berdiri di sebelah anak.', 'Melangkah bersama sambil membilang satu hingga lima.', 'Berhenti dan tanya, "Berapa langkah kita tadi?" Jawapannya lima.'] },
 ];
