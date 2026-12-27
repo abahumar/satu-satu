@@ -39,7 +39,7 @@ export function pilih(ctx, { tanya, atas, pilihan, kelas = '' }) {
       if (kunci || b.disabled) return;
       ctx.disentuh();
       if (p.betul) { kunci = true; b.classList.remove('bersama'); b.classList.add('betul'); kotak.classList.add('selesai'); await pujian(ctx); await tunggu(350); res(salah === 0); return; }
-      salah++; b.disabled = true;
+      salah++; ctx.tersilap(); b.disabled = true;
       const tinggal = pilihan.filter((q, i) => !q.betul && !butang[i].disabled).length;
       if (salah >= 2 || !tinggal) { butang.forEach((x, i) => { if (pilihan[i].betul) x.classList.add('bersama'); else x.disabled = true; }); ctx.sebut('arahan:bersama'); }
       else ctx.sebut(['arahan:cubaLagi', ...[].concat(tanya)]);
@@ -57,7 +57,7 @@ export function susun(ctx, { tanya, atas, kepingan, gangguan = [] }) {
     async function tekan(k, b) {
       if (kunci || b.disabled) return; ctx.disentuh();
       if (k.label !== kepingan[di].label) {
-        salah++; silap++; b.classList.remove('goyang'); void b.offsetWidth; b.classList.add('goyang');
+        salah++; silap++; ctx.tersilap(); b.classList.remove('goyang'); void b.offsetWidth; b.classList.add('goyang');
         if (silap >= 2) { semua.find(x => !x.disabled && x.dataset.l === kepingan[di].label).classList.add('bersama'); ctx.sebut('arahan:bersama'); } else ctx.sebut(['arahan:cubaLagi', ...[].concat(tanya)]);
         return;
       }

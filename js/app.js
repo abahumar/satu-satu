@@ -22,14 +22,22 @@ function konteks(akar, { ajar, giliran, uji }) {
   };
 }
 function bingkai(jumlah, di, balik) {
-  const rumah = el('button', 'bulat', IKON.rumah), ulang = el('button', 'bulat suara', IKON.suara), titik = el('div', 'maju', Array.from({ length: jumlah }, (_, i) => `<i class="${i < di ? 'sudah' : i === di ? 'kini' : ''}"></i>`).join('')), akar = el('section', 'akar');
-  rumah.setAttribute('aria-label', 'Balik ke sungai'); ulang.setAttribute('aria-label', 'Dengar semula'); titik.setAttribute('aria-hidden', 'true'); rumah.onclick = () => balik();
-  skrin('aktiviti', Object.assign(el('header', 'atas-skrin'), {}), akar); app.firstChild.append(rumah, titik, ulang); return { akar, ulang };
+  const butang = (kelas, ikon, nama) => { const b = el('button', 'bulat ' + kelas, ikon); b.setAttribute('aria-label', nama); return b; };
+  const rumah = butang('', IKON.rumah, 'Balik ke sungai'), semula = butang('', IKON.semula, 'Mula semula aktiviti'), ulang = butang('suara', IKON.suara, 'Dengar semula'), kanan = el('div', 'kanan'), akar = el('section', 'akar'), atas = el('header', 'atas-skrin');
+  const titik = el('div', 'maju', Array.from({ length: jumlah }, (_, i) => `<i class="${i < di ? 'sudah' : i === di ? 'kini' : ''}"></i>`).join('')); titik.setAttribute('aria-hidden', 'true');
+  rumah.onclick = () => balik(); kanan.append(semula, ulang); atas.append(rumah, titik, kanan); skrin('aktiviti', atas, akar); return { akar, ulang, semula };
 }
-export async function jalankan(id, { ajar = false, giliran = 0, uji = false, jumlah = 1, di = 0, balik = rumah } = {}) {
-  const { akar, ulang } = bingkai(jumlah, di, balik), ini = bertukar, [jenis, nilai] = id.split(':'), ctx = konteks(akar, { ajar, giliran, uji }); ulang.onclick = () => ctx.ulang();
-  const betul = await AKTIVITI[jenis](nilai, ctx); if (ini !== bertukar) return new Promise(() => {}); // Skrin sudah ditinggalkan.
-  ctx.diam(); return betul;
+// Aktiviti boleh dimulakan semula, tetapi kesilapan sebelum itu tetap dikira supaya "dikuasai" kekal jujur.
+export function jalankan(id, { ajar = false, giliran = 0, uji = false, jumlah = 1, di = 0, balik = rumah } = {}) {
+  const [jenis, nilai] = id.split(':'); let silap = false;
+  return new Promise((selesai, gagal) => {
+    const mula = () => {
+      const { akar, ulang, semula } = bingkai(jumlah, di, balik), ini = bertukar, ctx = konteks(akar, { ajar, giliran, uji }); ctx.tersilap = () => { silap = true; };
+      ulang.onclick = () => ctx.ulang(); semula.onclick = mula;
+      AKTIVITI[jenis](nilai, ctx).then(betul => { if (ini === bertukar) { ctx.diam(); selesai(betul && !silap); } }, gagal); // Skrin yang sudah ditinggalkan diabaikan.
+    };
+    mula();
+  });
 }
 
 function sesiHariIni() {
@@ -78,11 +86,11 @@ async function langkah() {
   }
   s.di = { langkah: no + 1, soalan: 0 }; simpan(); rumah(no);
 }
-function luar(L) {
+export function luar(L, cuba) {
   const a = LUAR[L.aktiviti % LUAR.length], k = el('section', 'luar', `<p class="untuk">Untuk ibu atau ayah: buat bersama anak, kira-kira 1 minit</p><span class="gambar">${a.gambar}</span><h1>${a.tajuk}</h1><ol>${a.langkah.map(l => `<li>${l}</li>`).join('')}</ol>`);
   const siap = el('button', 'siap-luar', 'Sudah buat'), langkau = el('button', 'langkau', 'Langkau hari ini'), b = el('div', 'luar-butang'); b.append(siap, langkau); k.append(b);
-  const tamat = () => { const s = K.data.sesi; siap.disabled = langkau.disabled = true; s.siap = true; K.data.kiraanSesi++; K.data.sejarah = [...K.data.sejarah.filter(t => t !== s.tarikh), s.tarikh]; simpan(); rumah(4); };
-  siap.onclick = langkau.onclick = tamat; skrin('luar-skrin', k); suara.sebut('arahan:luar');
+  const tamat = cuba || (() => { const s = K.data.sesi; siap.disabled = langkau.disabled = true; s.siap = true; K.data.kiraanSesi++; K.data.sejarah = [...K.data.sejarah.filter(t => t !== s.tarikh), s.tarikh]; simpan(); rumah(4); });
+  siap.onclick = langkau.onclick = () => tamat(); skrin('luar-skrin', k); suara.sebut('arahan:luar');
 }
 function bukuSaya() {
   const tutup = el('button', 'bulat', IKON.rumah), isi = el('div', 'buku'); tutup.setAttribute('aria-label', 'Balik'); tutup.onclick = () => rumah();

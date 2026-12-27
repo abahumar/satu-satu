@@ -20,7 +20,7 @@ async function tepuk(n, ctx) {
       papar(ctx, el('div', 'atas', gambar(w)), t, g, siap); ctx.arah(() => ctx.sebut(['arahan:tepuk', 'kata:' + w]));
     });
     if (kira === n || cuba === 2) { if (kira === n) { ctx.akar.classList.add('ya'); await ctx.sebut('arahan:bagus'); ctx.akar.classList.remove('ya'); } return cuba === 0 && kira === n; }
-    if (cuba === 0) await ctx.sebut('arahan:cubaLagi'); else await tunjukTepuk(ctx, w, n);
+    ctx.tersilap(); if (cuba === 0) await ctx.sebut('arahan:cubaLagi'); else await tunjukTepuk(ctx, w, n);
   }
 }
 function awal(h, ctx) {

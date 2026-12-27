@@ -1,4 +1,4 @@
-import { K, simpan, skrin, rumah, jalankan, bolehGuna } from './app.js'; import { ITEM, CARI, SEMAKAN, HURUF } from './kandungan.js'; import { tersangkut, hariIni } from './jadual.js';
+import { K, simpan, skrin, rumah, jalankan, bolehGuna, luar } from './app.js'; import { ITEM, LUAR, SEMAKAN, HURUF } from './kandungan.js'; import { tersangkut, hariIni } from './jadual.js';
 import { KLIP, PERLU_LULUS, UJIAN } from './klip.js'; import * as suara from './suara.js'; import * as rakaman from './rakaman.js'; import { el, svgKata } from './skrin.js'; import { tahapSemasa } from './sesi.js'; import { eksport, import_, muat } from './simpan.js';
 const NAMA = { baca: 'Membaca', tulis: 'Menulis', kira: 'Mengira' };
 const TAHAP = { baca: ['Mendengar suku kata dan bunyi awal', 'Huruf a, i, u, m, b dan perkataan pertama'], tulis: ['Garis asas', 'Huruf a, i, u, m, b dan angka 1 hingga 5'], kira: ['Nampak 1 hingga 3', 'Bilang hingga 5', 'Lebih, kurang, sama', 'Angka 1 hingga 5'] };
@@ -71,6 +71,8 @@ function cuba(isi) {
     const g = el('div', 'cuba'); for (const i of ITEM.filter(i => i.kemahiran === k)) { const b = el('button', 'sekunder', i.nama); b.disabled = !bolehGuna(i); if (b.disabled) b.title = 'Klip bunyi belum diluluskan'; b.onclick = async () => { await jalankan(i.id, { ajar: !i.cubaDulu, uji: true, balik: bukaIbuBapa }); bukaIbuBapa(); }; g.append(b); }
     isi.append(el('h2', '', NAMA[k]), g);
   }
+  const g = el('div', 'cuba'); LUAR.forEach((a, i) => { const b = el('button', 'sekunder', a.tajuk); b.onclick = () => luar({ aktiviti: i }, bukaIbuBapa); g.append(b); });
+  isi.append(el('h2', '', 'Bersama ibu bapa'), g);
 }
 function data(isi) {
   isi.append(el('p', '', 'Semua kemajuan, tulisan dan rakaman disimpan pada peranti ini sahaja. Browser boleh memadamnya jika app lama tidak dibuka, jadi simpan salinan sekali-sekala.'));
