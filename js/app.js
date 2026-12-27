@@ -46,6 +46,14 @@ function sesiHariIni() {
   while (!s.siap && s.langkah[s.di.langkah].jenis !== 'luar' && s.di.soalan >= s.langkah[s.di.langkah].soalan.length) { s.di.langkah++; s.di.soalan = 0; }
   return s;
 }
+// Butang untuk ibu bapa: tekan dan tahan supaya anak tidak tertekan; klik biasa memaparkan caranya. Papan kekunci (detail 0) terus jalan.
+function tahan(b, buat, { cara = 'Tekan dan tahan', diketik } = {}) {
+  const nama = b.textContent; let t, petunjuk; const lepas = () => { clearTimeout(t); b.classList.remove('tekan'); };
+  b.onpointerdown = () => { lepas(); if (b.disabled) return; b.classList.add('tekan'); t = setTimeout(() => { lepas(); buat(); }, 1000); };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = lepas; b.oncontextmenu = e => e.preventDefault();
+  b.onclick = e => { if (e.detail === 0) return buat(); b.textContent = cara; clearTimeout(petunjuk); petunjuk = setTimeout(() => { b.textContent = nama; }, 3000); diketik?.(); };
+  pembersih.push(() => { clearTimeout(t); clearTimeout(petunjuk); });
+}
 const LANDSKAP = [[17, 70], [33, 52], [50, 68], [66, 50], [82, 66]], POTRET = [[30, 73], [66, 62], [32, 50], [66, 39], [34, 28]];
 export function rumah(lompatDari = null) {
   const s = sesiHariIni(), n = s.siap ? 5 : s.di.langkah, sungai = el('div', 'sungai'), kancil = el('div', 'letak-kancil', KANCIL);
@@ -55,12 +63,7 @@ export function rumah(lompatDari = null) {
   const mula = el('button', 'mula-besar', IKON.main), buku = el('button', 'buka-buku', '📖'), ibubapa = el('button', 'ibubapa', 'Ibu bapa');
   mula.setAttribute('aria-label', 'Mula'); buku.setAttribute('aria-label', 'Buku Saya'); mula.onclick = () => { mula.disabled = true; langkah(); }; buku.onclick = bukuSaya;
   skrin('rumah', el('div', 'tebing jauh'), el('div', 'tebing dekat'), sungai, ...(s.siap ? [buku] : [mula]), ibubapa);
-  // Tekan dan tahan supaya anak tidak termasuk; klik biasa memaparkan caranya.
-  let t, petunjuk; const lepas = () => { clearTimeout(t); ibubapa.classList.remove('tekan'); };
-  ibubapa.onpointerdown = () => { lepas(); ibubapa.classList.add('tekan'); t = setTimeout(pagar, 1000); };
-  ibubapa.onpointerup = ibubapa.onpointerleave = ibubapa.onpointercancel = lepas; ibubapa.oncontextmenu = e => e.preventDefault();
-  ibubapa.onclick = e => { if (e.detail === 0) return pagar(); ibubapa.textContent = 'Tekan dan tahan'; clearTimeout(petunjuk); petunjuk = setTimeout(() => { ibubapa.textContent = 'Ibu bapa'; }, 3000); };
-  pembersih.push(() => { clearTimeout(t); clearTimeout(petunjuk); });
+  tahan(ibubapa, pagar);
   if (lompatDari !== null) { const ini = bertukar; tunggu(350).then(async () => { if (ini !== bertukar) return; letak(n); await suara.sebut(s.siap ? ['arahan:tamat'] : [500, 'n:' + (n + 1 <= 5 ? n + 1 : 5)]); }); }
 }
 function pagar() {
@@ -90,7 +93,9 @@ export function luar(L, cuba) {
   const a = LUAR[L.aktiviti % LUAR.length], k = el('section', 'luar', `<p class="untuk">Untuk ibu atau ayah: buat bersama anak, kira-kira 1 minit</p><span class="gambar">${a.gambar}</span><h1>${a.tajuk}</h1><ol>${a.langkah.map(l => `<li>${l}</li>`).join('')}</ol>`);
   const siap = el('button', 'siap-luar', 'Sudah buat'), langkau = el('button', 'langkau', 'Langkau hari ini'), b = el('div', 'luar-butang'); b.append(siap, langkau); k.append(b);
   const tamat = cuba || (() => { const s = K.data.sesi; siap.disabled = langkau.disabled = true; s.siap = true; K.data.kiraanSesi++; K.data.sejarah = [...K.data.sejarah.filter(t => t !== s.tarikh), s.tarikh]; simpan(); rumah(4); });
-  siap.onclick = langkau.onclick = () => tamat(); skrin('luar-skrin', k); suara.sebut('arahan:luar');
+  const panggil = () => suara.sebut('arahan:luar'); skrin('luar-skrin', k); // Ketikan anak hanya memanggil ibu atau ayah sekali lagi.
+  for (const x of [siap, langkau]) tahan(x, () => tamat(), { cara: 'Tahan: ' + x.textContent, diketik: panggil });
+  panggil();
 }
 function bukuSaya() {
   const tutup = el('button', 'bulat', IKON.rumah), isi = el('div', 'buku'); tutup.setAttribute('aria-label', 'Balik'); tutup.onclick = () => rumah();
