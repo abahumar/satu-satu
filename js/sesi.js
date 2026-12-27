@@ -34,6 +34,7 @@ export function bina(keadaan, hari, bolehGuna) {
     while (soalan.length < HAD.minimum[k] && lemah.length) soalan.push({ id: lemah.shift(), mod: 'latihan' });
     langkah.push({ jenis: k, soalan });
   }
-  langkah.push({ jenis: 'luar', soalan: [], aktiviti: (keadaan.kiraanSesi || 0) % LUAR.length });
+  const luar = LUAR.filter(a => !a.perlu || rekod[a.perlu]);
+  langkah.push({ jenis: 'luar', soalan: [], aktiviti: LUAR.indexOf(luar[(keadaan.kiraanSesi || 0) % luar.length]) });
   return { tarikh: hari, langkah, di: { langkah: 0, soalan: 0 }, siap: false };
 }

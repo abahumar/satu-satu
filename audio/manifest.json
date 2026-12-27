@@ -302,5 +302,121 @@
  "arahan:bukuKosong": {
   "fail": "arahan-bukuKosong.mp3",
   "cap": "92f3fa3bbce2"
+ },
+ "bunyi:s": {
+  "fail": "bunyi-s.mp3",
+  "cap": "cc219056812f"
+ },
+ "bunyi:k": {
+  "fail": "bunyi-k.mp3",
+  "cap": "110643ed19bb"
+ },
+ "suku:sa": {
+  "fail": "suku-sa.mp3",
+  "cap": "f7d46573cf2a"
+ },
+ "suku:si": {
+  "fail": "suku-si.mp3",
+  "cap": "1215d6c9c417"
+ },
+ "suku:su": {
+  "fail": "suku-su.mp3",
+  "cap": "60d90e297e34"
+ },
+ "suku:ka": {
+  "fail": "suku-ka.mp3",
+  "cap": "54088158cfeb"
+ },
+ "suku:ki": {
+  "fail": "suku-ki.mp3",
+  "cap": "ccf0d8e909f1"
+ },
+ "suku:ku": {
+  "fail": "suku-ku.mp3",
+  "cap": "6c1adbb39eca"
+ },
+ "kata:susu": {
+  "fail": "kata-susu.mp3",
+  "cap": "ea246740deb8"
+ },
+ "kata:kaki": {
+  "fail": "kata-kaki.mp3",
+  "cap": "faee0f3e82e8"
+ },
+ "kata:kuku": {
+  "fail": "kata-kuku.mp3",
+  "cap": "472243ab15d1"
+ },
+ "kata:suka": {
+  "fail": "kata-suka.mp3",
+  "cap": "2c8b6fe3002c"
+ },
+ "kata:sudu": {
+  "fail": "kata-sudu.mp3",
+  "cap": "78d6133442a6"
+ },
+ "kata:semut": {
+  "fail": "kata-semut.mp3",
+  "cap": "a15e8ab85cfa"
+ },
+ "kata:singa": {
+  "fail": "kata-singa.mp3",
+  "cap": "b4771d79efd8"
+ },
+ "kata:kucing": {
+  "fail": "kata-kucing.mp3",
+  "cap": "5589dd853e82"
+ },
+ "kata:kuda": {
+  "fail": "kata-kuda.mp3",
+  "cap": "4963a4e1e6f5"
+ },
+ "n:0": {
+  "fail": "n-0.mp3",
+  "cap": "c6435e738355"
+ },
+ "n:6": {
+  "fail": "n-6.mp3",
+  "cap": "49c2a4543f54"
+ },
+ "n:7": {
+  "fail": "n-7.mp3",
+  "cap": "3081840e38bb"
+ },
+ "n:8": {
+  "fail": "n-8.mp3",
+  "cap": "b70bf0ff3329"
+ },
+ "n:9": {
+  "fail": "n-9.mp3",
+  "cap": "86b272665af2"
+ },
+ "n:10": {
+  "fail": "n-10.mp3",
+  "cap": "0de804facae7"
+ },
+ "ayat:susu": {
+  "fail": "ayat-susu.mp3",
+  "cap": "66bf794bd4f7"
+ },
+ "ayat:ubi": {
+  "fail": "ayat-ubi.mp3",
+  "cap": "64b42a45ebd8"
+ },
+ "ayat:buku": {
+  "fail": "ayat-buku.mp3",
+  "cap": "a798d8509420"
+ },
+ "arahan:bacaAyat": {
+  "fail": "arahan-bacaAyat.mp3",
+  "cap": "5771322ee046"
+ },
+ "arahan:susunAyat": {
+  "fail": "arahan-susunAyat.mp3",
+  "cap": "8448eec2c4a0"
+ },
+ "arahan:tiada": {
+  "fail": "arahan-tiada.mp3",
+  "cap": "ae27d937ca6c"
  }
 }

@@ -13,11 +13,18 @@ export const BENTUK = {
   u: [[...g(27, 50), ...lengkok(50, 77, 23, 23, 180, 0), ...g(73, 50)], g(73, 50, 73, 100)],
   m: [g(16, 50, 16, 100), [...lengkok(33, 67, 17, 17, 180, 360), ...g(50, 100)], [...lengkok(67, 67, 17, 17, 180, 360), ...g(84, 100)]],
   b: [g(27, 10, 27, 100), lengkok(52, 75, 25, 25, -145, 215)],
+  s: [[...lengkok(50, 63, 19, 13, -30, -270), ...lengkok(50, 88, 20, 12, -90, 150)]],
+  k: [g(27, 10, 27, 100), g(66, 50, 29, 77, 70, 100)],
+  0: [lengkok(50, 55, 27, 45, -90, -450)],
   1: [g(50, 10, 50, 100)],
   2: [[...lengkok(50, 34, 24, 24, -165, 20), ...g(26, 100, 76, 100)]],
   3: [[...lengkok(48, 31, 21, 21, -155, 90), ...lengkok(48, 76, 25, 24, -90, 150)]],
   4: [g(56, 10, 22, 70, 82, 70), g(62, 42, 62, 100)],
   5: [[...g(34, 12, 31, 50), ...lengkok(48, 71, 26, 28, -125, 145)], g(34, 12, 72, 12)],
+  6: [[...lengkok(70, 75, 44, 65, -90, -180), ...lengkok(50, 75, 24, 25, 180, -180)]],
+  7: [g(25, 12, 75, 12, 42, 100)],
+  8: [[...lengkok(50, 32, 20, 21, -40, -270), ...lengkok(50, 76.5, 24, 23.5, -90, 270), ...lengkok(50, 32, 20, 21, 90, -40)]],
+  9: [[...lengkok(48, 35, 24, 25, 0, -360), ...g(68, 100)]],
 };
 
 const jarak = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -54,8 +61,10 @@ function liput(sasaran, titik, tol) {
 }
 
 const MOD = { surih: { tol: 15, liputan: .82 }, pudar: { tol: 17, liputan: .78 }, sendiri: { tol: 18, liputan: .72 } };
+// Bentuk kecil atau hampir serupa (contohnya 6 dan 0) perlukan toleransi lebih rapat dalam mod sendiri supaya bentuk lain tidak diterima.
+const RAPAT = new Map([[BENTUK.s, .6], [BENTUK[0], .6], [BENTUK[6], .6], [BENTUK[9], .8]]);
 export function semak(bentuk, lukisanAsal, mod = 'surih') {
-  const { tol, liputan: had } = MOD[mod], gagal = (sebab, liputan = 0) => ({ lulus: false, sebab, liputan });
+  const { tol: asas, liputan: had } = MOD[mod], tol = asas * (mod === 'sendiri' && RAPAT.get(bentuk) || 1), gagal = (sebab, liputan = 0) => ({ lulus: false, sebab, liputan });
   let lukisan = lukisanAsal.filter(s => s.length); if (!lukisan.length) return gagal('bentuk');
   if (mod === 'sendiri') { lukisan = padankan(lukisan, bentuk); if (!lukisan) return gagal('bentuk'); }
   const titik = lukisan.flatMap(s => rapat(s, 2)), sasaran = bentuk.flatMap(s => rapat(s, 6));

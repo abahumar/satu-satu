@@ -1,7 +1,7 @@
-import { K, simpan, skrin, rumah, jalankan, bolehGuna, luar } from './app.js'; import { ITEM, LUAR, SEMAKAN, HURUF } from './kandungan.js'; import { tersangkut, hariIni } from './jadual.js';
+import { K, simpan, skrin, rumah, jalankan, bolehGuna, luar } from './app.js'; import { ITEM, LUAR, SEMAKAN, tahapSemakan, tahapTeks } from './kandungan.js'; import { tersangkut, hariIni } from './jadual.js';
 import { KLIP, PERLU_LULUS, UJIAN } from './klip.js'; import * as suara from './suara.js'; import * as rakaman from './rakaman.js'; import { el, svgKata } from './skrin.js'; import { tahapSemasa } from './sesi.js'; import { eksport, import_, muat } from './simpan.js';
 const NAMA = { baca: 'Membaca', tulis: 'Menulis', kira: 'Mengira' };
-const TAHAP = { baca: ['Mendengar suku kata dan bunyi awal', 'Huruf a, i, u, m, b dan perkataan pertama'], tulis: ['Garis asas', 'Huruf a, i, u, m, b dan angka 1 hingga 5'], kira: ['Nampak 1 hingga 3', 'Bilang hingga 5', 'Lebih, kurang, sama', 'Angka 1 hingga 5'] };
+const TAHAP = { baca: ['Mendengar suku kata dan bunyi awal', 'Huruf a, i, u, m, b dan perkataan pertama', 'Huruf s dan k, perkataan dan ayat pendek'], tulis: ['Garis asas', 'Huruf a, i, u, m, b dan angka 1 hingga 5', 'Huruf s, k dan angka 6 hingga 9, 0'], kira: ['Nampak 1 hingga 3', 'Bilang hingga 5', 'Lebih, kurang, sama', 'Angka 1 hingga 5', 'Bilang dan angka 6 hingga 10, dan 0'] };
 let tab = 'kemajuan', perakam = null;
 
 export function bukaIbuBapa() {
@@ -9,12 +9,12 @@ export function bukaIbuBapa() {
   for (const [k, n] of Object.entries({ kemajuan: 'Kemajuan', suara: 'Suara', semakan: 'Semakan mingguan', cuba: 'Cuba aktiviti', data: 'Data' })) { const b = el('button', k === tab ? 'aktif' : '', n); if (k === tab) b.setAttribute('aria-current', 'page'); b.onclick = () => { hentiRakam(); tab = k; bukaIbuBapa(); }; nav.append(b); }
   skrin('ib', tajuk, nav, isi); ({ kemajuan, suara: halamanSuara, semakan, cuba, data })[tab](isi);
 }
-const belumLulus = () => PERLU_LULUS.filter(c => !suara.lulus(c, K.data)).length;
+const belumLulus = (tahap = 0) => PERLU_LULUS.filter(c => (!tahap || tahapTeks(c.split(':')[1]) === tahap) && !suara.lulus(c, K.data)).length;
 
 function kemajuan(isi) {
   const { rekod, sejarah, tulisan } = K.data;
   isi.append(el('p', '', sejarah.length ? `${sejarah.length} sesi selesai. Sesi terakhir pada ${tarikh(sejarah.at(-1))}.` : 'Belum ada sesi yang selesai.'));
-  if (belumLulus()) { const b = el('div', 'amaran', `<p><strong>Huruf belum boleh dibuka.</strong> ${belumLulus()} klip bunyi perlu didengar dan diluluskan dahulu. Aktiviti lain tetap berjalan.</p>`), g = el('button', '', 'Buka halaman suara'); g.onclick = () => { tab = 'suara'; bukaIbuBapa(); }; b.append(g); isi.append(b); }
+  const t1 = belumLulus(1); if (belumLulus()) { const b = el('div', 'amaran', `<p><strong>${t1 ? 'Huruf belum' : 'Huruf Tahap 2 (s dan k) belum'} boleh dibuka.</strong> ${belumLulus()} klip bunyi perlu didengar dan diluluskan dahulu. Aktiviti lain tetap berjalan.</p>`), g = el('button', '', 'Buka halaman suara'); g.onclick = () => { tab = 'suara'; bukaIbuBapa(); }; b.append(g); isi.append(b); }
   for (const k of Object.keys(NAMA)) {
     const milik = ITEM.filter(i => i.kemahiran === k), t = tahapSemasa(k, rekod), kumpulan = { 'Tersangkut': [], 'Sedang dipelajari': [], 'Dikuasai': [] };
     for (const i of milik) { const r = rekod[i.id]; if (r) kumpulan[r.dikuasai ? 'Dikuasai' : tersangkut(r) ? 'Tersangkut' : 'Sedang dipelajari'].push(i); }
@@ -33,7 +33,7 @@ function halamanSuara(isi) {
   isi.append(el('p', '', baki ? `Anak akan meniru apa yang dia dengar. Dengar setiap klip, kemudian luluskan atau ganti dengan rakaman anda. ${baki} daripada ${PERLU_LULUS.length} belum lulus.` : 'Semua bunyi huruf dan suku kata sudah lulus.'));
   const status = el('p', 'status'); status.setAttribute('role', 'status'); isi.append(status);
   const s = el('ul', 'klip'); isi.append(s);
-  for (const id of UJIAN) {
+  for (const id of [...UJIAN].sort((a, b) => suara.lulus(a, K.data) - suara.lulus(b, K.data))) { // Yang belum lulus di atas.
     const c = KLIP[id], asal = suara.sumber(id), perlu = PERLU_LULUS.includes(id), ok = suara.lulus(id, K.data), li = el('li', ok ? 'ok' : '');
     li.append(el('span', 'nama', `<strong>${c.teks}</strong> ${c.jenis === 'bunyi' ? 'bunyi huruf ' + id.at(-1) : c.jenis === 'suku' ? 'suku kata' : 'perkataan'}`), el('span', 'asal', { rakaman: 'Rakaman anda', fail: ok ? 'ElevenLabs, lulus' : 'ElevenLabs, belum lulus', peranti: 'Suara peranti' }[asal] || 'Belum ada suara'));
     const tindakan = el('span', 'tindakan'), btn = (n, f, k = 'sekunder') => { const b = el('button', k, n); b.setAttribute('aria-label', `${n}: ${c.teks}`); b.onclick = f; tindakan.append(b); return b; };
@@ -59,11 +59,12 @@ async function rakam(id, b, status) {
 }
 
 function semakan(isi) {
-  if (!HURUF.every(h => K.data.rekod['huruf:' + h])) { isi.append(el('p', '', 'Semakan ini dibuka selepas anak belajar bunyi a, i, u, m dan b. Seminggu sekali, anda dengar dia membaca lima perkataan dan tandakan hasilnya.')); return; }
-  isi.append(el('p', '', 'Tunjukkan satu perkataan pada satu masa. Jangan sebutkan dahulu. "Abu" dan "bau" tidak pernah dilatih dalam app, jadi ia menunjukkan sama ada anak benar-benar boleh membaca.'));
-  const f = el('form', 'semakan'); for (const w of SEMAKAN) f.append(el('fieldset', '', `<legend>${svgKata(w)}</legend><label><input type="radio" name="${w}" value="1" required> Boleh baca</label><label><input type="radio" name="${w}" value="0"> Belum</label>`));
-  f.append(Object.assign(el('button', '', 'Simpan semakan'), { type: 'submit' })); f.onsubmit = e => { e.preventDefault(); const d = new FormData(f); K.data.semakan.push({ tarikh: hariIni(), betul: SEMAKAN.filter(w => d.get(w) === '1') }); simpan(); bukaIbuBapa(); }; isi.append(f);
-  if (K.data.semakan.length) isi.append(el('h2', '', 'Semakan lalu'), el('ul', '', K.data.semakan.slice(-8).reverse().map(s => `<li>${tarikh(s.tarikh)}: ${s.betul.length} daripada ${SEMAKAN.length}${s.betul.length ? ` (${s.betul.join(', ')})` : ''}</li>`).join('')));
+  const t = tahapSemakan(K.data.rekod), senarai = SEMAKAN[t];
+  if (!t) { isi.append(el('p', '', 'Semakan ini dibuka selepas anak belajar bunyi a, i, u, m dan b. Seminggu sekali, anda dengar dia membaca lima perkataan dan tandakan hasilnya.')); return; }
+  isi.append(el('p', '', `Tunjukkan satu perkataan pada satu masa. Jangan sebutkan dahulu. "${senarai.at(-2)}" dan "${senarai.at(-1)}" tidak pernah dilatih dalam app, jadi ia menunjukkan sama ada anak benar-benar boleh membaca.`));
+  const f = el('form', 'semakan'); for (const w of senarai) f.append(el('fieldset', '', `<legend>${svgKata(w)}</legend><label><input type="radio" name="${w}" value="1" required> Boleh baca</label><label><input type="radio" name="${w}" value="0"> Belum</label>`));
+  f.append(Object.assign(el('button', '', 'Simpan semakan'), { type: 'submit' })); f.onsubmit = e => { e.preventDefault(); const d = new FormData(f); K.data.semakan.push({ tarikh: hariIni(), jumlah: senarai.length, betul: senarai.filter(w => d.get(w) === '1') }); simpan(); bukaIbuBapa(); }; isi.append(f);
+  if (K.data.semakan.length) isi.append(el('h2', '', 'Semakan lalu'), el('ul', '', K.data.semakan.slice(-8).reverse().map(s => `<li>${tarikh(s.tarikh)}: ${s.betul.length} daripada ${s.jumlah || 5}${s.betul.length ? ` (${s.betul.join(', ')})` : ''}</li>`).join('')));
 }
 function cuba(isi) {
   isi.append(el('p', '', 'Cuba mana-mana aktiviti. Jawapan di sini tidak mengubah kemajuan anak.'));

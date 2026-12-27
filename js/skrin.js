@@ -12,13 +12,14 @@ export function svgKata(teks, { bentuk = BENTUK, kelas = '' } = {}) {
   }
   return `<svg class="aksara ${kelas}" viewBox="0 0 ${(x - 16).toFixed(0)} 112" role="img" aria-label="${teks}"><path d="${d}"/></svg>`;
 }
-const TITIK = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]] };
-export const kadTitik = n => `<svg class="titik" viewBox="0 0 100 100" aria-hidden="true">${TITIK[n].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/>`).join('')}</svg>`;
+const LIMA = (y, n) => Array.from({ length: n }, (_, i) => [12 + i * 19, y]); // Lebih daripada lima: sebaris lima dan bakinya di bawah.
+const TITIK = { 0: [], 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]] };
+export const kadTitik = n => `<svg class="titik" viewBox="0 0 100 100" aria-hidden="true">${(TITIK[n] || [...LIMA(35, 5), ...LIMA(65, n - 5)]).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${n > 5 ? 8 : 11}"/>`).join('')}</svg>`;
 
 // Benda bertaburan tanpa bertindih; susunannya berbeza setiap kali.
 export function taburan(gambar, n, tag = 'span') {
-  const petak = kocok([0, 1, 2, 3, 4, 5]).slice(0, n), k = el('div', 'taburan');
-  for (const p of petak) { const b = el(tag, 'benda', gambar); b.style.left = `${(p % 3) * 33.3 + 16.6 + (Math.random() * 6 - 3)}%`; b.style.top = `${p < 3 ? 27 : 73}%`; k.append(b); }
+  const lajur = n > 6 ? 5 : 3, petak = kocok(Array.from({ length: lajur * 2 }, (_, i) => i)).slice(0, n), k = el('div', 'taburan' + (n > 6 ? ' ramai' : ''));
+  for (const p of petak) { const b = el(tag, 'benda', gambar); b.style.left = `${(p % lajur + .5) * 100 / lajur + (Math.random() * 6 - 3) * 3 / lajur}%`; b.style.top = `${p < lajur ? 27 : 73}%`; k.append(b); }
   return k;
 }
 export function papar(ctx, ...nod) { ctx.akar.replaceChildren(...nod.filter(Boolean)); }

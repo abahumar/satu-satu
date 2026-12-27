@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { bina } from '../js/sesi.js'; import { jawab, tambahHari, perluUlang } from '../js/jadual.js'; import { ITEM } from '../js/kandungan.js';
+import { bina } from '../js/sesi.js'; import { jawab, tambahHari, perluUlang } from '../js/jadual.js'; import { ITEM, LUAR } from '../js/kandungan.js';
 const semua = () => true, kos = () => ({ rekod: {} }), H = '2027-01-01';
 const kem = Object.fromEntries(ITEM.map(i => [i.id, i.kemahiran]));
 const baharu = s => s.langkah.flatMap(l => l.soalan).filter(q => q.mod === 'baharu').map(q => q.id);
@@ -33,6 +33,20 @@ function jalan(hari, betul, hadir, boleh = semua) {
   }
   return { k, sesi, maks, soalan, kuasai: Object.values(k.rekod).filter(r => r.dikuasai).length };
 }
+test('Tahap 2 dibuka hanya selepas Tahap 1, dan sampai ke ayat', () => {
+  const r = jalan(120, () => true, () => true), mula = i => r.k.rekod[i]?.mula;
+  for (const i of ['huruf:s', 'ayat:susu', 'ayat:ubi', 'sendiri:k', 'sendiri:0', 'angka:10', 'angka:0']) assert.ok(mula(i), i);
+  assert.ok(mula('huruf:s') > mula('kata:mama')); assert.ok(mula('bilang:6') > mula('angka:1'));
+  for (const s of r.sesi) assert.ok(s.langkah.flatMap(l => l.soalan).length <= 24);
+});
+test('kemajuan Tahap 1 dikekalkan bila klip Tahap 2 belum lulus', () => {
+  const r = jalan(90, () => true, () => true, i => !i.klip.some(c => /[sk]/.test(c.split(':')[1])));
+  assert.ok(r.k.rekod['kata:bumi']?.dikuasai); assert.ok(!Object.keys(r.k.rekod).some(i => /^(huruf|suku|kata|ayat):.*[sk]/.test(i)));
+});
+test('aktiviti bersama ibu bapa Tahap 2 tidak muncul awal', () => {
+  for (let n = 0; n < 20; n++) assert.ok(!LUAR[bina({ rekod: {}, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti].perlu);
+  const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
+});
 let benih = 7; const rawak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
 test('simulasi 30 hari: cepat, perlahan, kerap tertinggal', () => {
   const c = jalan(30, () => true, () => true), p = jalan(30, () => rawak() < .65, () => true), t = jalan(30, () => rawak() < .85, n => n % 3 === 0);
