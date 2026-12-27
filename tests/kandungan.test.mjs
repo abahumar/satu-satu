@@ -1,0 +1,30 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { ITEM, PERKATAAN, SEMAKAN, HURUF, pilihanKata, GAMBAR, AWAL } from '../js/kandungan.js';
+import { KLIP, UJIAN } from '../js/klip.js'; import { BENTUK } from '../js/garisan.js';
+const ada = new Set(ITEM.map(i => i.id));
+test('perkataan bacaan hanya guna huruf yang sudah diajar', () => {
+  for (const w of [...Object.keys(PERKATAAN), ...SEMAKAN]) for (const h of w) assert.ok(HURUF.includes(h), `${w}: ${h}`);
+  for (const [w, p] of Object.entries(PERKATAAN)) assert.equal(p.suku.join(''), w);
+});
+test('ada perkataan semakan yang tidak pernah dilatih', () => assert.ok(SEMAKAN.filter(w => !PERKATAAN[w]).length >= 2));
+test('id unik, prasyarat datang dahulu, klip wujud', () => {
+  assert.equal(ada.size, ITEM.length);
+  const idx = Object.fromEntries(ITEM.map((x, n) => [x.id, n]));
+  for (const i of ITEM) {
+    for (const p of i.perlu) { assert.ok(ada.has(p), `${i.id} perlu ${p}`); if (p.split(':')[0] !== 'angka') assert.ok(idx[p] < idx[i.id], `${i.id} sebelum ${p}`); }
+    for (const c of i.klip) assert.ok(KLIP[c], c);
+  }
+});
+test('ibu dan mama tidak menjadi pilihan serentak', () => {
+  for (let n = 0; n < 200; n++) for (const w of Object.keys(PERKATAAN)) {
+    const p = pilihanKata(w); assert.equal(p.length, 3); assert.equal(new Set(p).size, 3); assert.ok(p.includes(w));
+    assert.ok(!(p.includes('ibu') && p.includes('mama')));
+  }
+});
+test('gambar bunyi awal betul dan mempunyai klip', () => {
+  for (const [h, ws] of Object.entries(AWAL)) for (const w of ws) { assert.equal(w[0], h); assert.ok(GAMBAR[w], w); assert.ok(KLIP['kata:' + w], w); }
+});
+test('setiap huruf dan angka ada bentuk tulisan; 13 klip ujian', () => {
+  for (const c of [...HURUF, ...'12345']) assert.ok(BENTUK[c], c);
+  assert.equal(UJIAN.length, 13); for (const c of UJIAN) assert.ok(KLIP[c], c);
+});

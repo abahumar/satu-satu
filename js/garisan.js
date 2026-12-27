@@ -1,0 +1,70 @@
+// Bentuk huruf sebagai titik dalam kotak 100 x 140. Garis atas y=10, tengah y=50, dasar y=100.
+// Data yang sama melukis huruf untuk dibaca dan menyemak tulisan anak.
+const g = (...p) => { const o = []; for (let i = 0; i < p.length; i += 2) o.push({ x: p[i], y: p[i + 1] }); return o; };
+const lengkok = (cx, cy, rx, ry, dari, ke) => {
+  const n = Math.max(6, Math.ceil(Math.abs(ke - dari) / 12));
+  return Array.from({ length: n + 1 }, (_, i) => { const a = (dari + (ke - dari) * i / n) * Math.PI / 180; return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) }; });
+};
+export const BENTUK = {
+  tegak: [g(50, 15, 50, 110)], mendatar: [g(12, 60, 88, 60)], condong: [g(78, 18, 22, 108)],
+  lengkung: [lengkok(62, 62, 38, 44, -55, -305)], bulatan: [lengkok(50, 62, 38, 42, -90, -450)],
+  a: [lengkok(48, 75, 25, 25, -35, -395), g(73, 50, 73, 100)],
+  i: [g(50, 50, 50, 100), g(50, 29)],
+  u: [[...g(27, 50), ...lengkok(50, 77, 23, 23, 180, 0), ...g(73, 50)], g(73, 50, 73, 100)],
+  m: [g(16, 50, 16, 100), [...lengkok(33, 67, 17, 17, 180, 360), ...g(50, 100)], [...lengkok(67, 67, 17, 17, 180, 360), ...g(84, 100)]],
+  b: [g(27, 10, 27, 100), lengkok(52, 75, 25, 25, -145, 215)],
+  1: [g(50, 10, 50, 100)],
+  2: [[...lengkok(50, 34, 24, 24, -165, 20), ...g(26, 100, 76, 100)]],
+  3: [[...lengkok(48, 31, 21, 21, -155, 90), ...lengkok(48, 76, 25, 24, -90, 150)]],
+  4: [g(56, 10, 22, 70, 82, 70), g(62, 42, 62, 100)],
+  5: [[...g(34, 12, 31, 50), ...lengkok(48, 71, 26, 28, -125, 145)], g(34, 12, 72, 12)],
+};
+
+const jarak = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+export const panjang = s => s.reduce((t, l) => t + l.slice(1).reduce((u, p, i) => u + jarak(p, l[i]), 0), 0);
+
+// Titik pada selang sekata supaya lukisan pantas dan perlahan dinilai sama.
+export function rapat(garis, selang) {
+  if (garis.length < 2) return garis.slice();
+  const o = [garis[0]]; let baki = selang;
+  for (let i = 1; i < garis.length; i++) {
+    let a = garis[i - 1]; const b = garis[i]; let d = jarak(a, b);
+    while (d >= baki && d > 0) { const f = baki / d; a = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; o.push(a); d = jarak(a, b); baki = selang; }
+    baki -= d;
+  }
+  const h = garis.at(-1); if (jarak(o.at(-1), h) > .5) o.push(h);
+  return o;
+}
+
+function kotak(s) { const p = s.flat(), x = p.map(q => q.x), y = p.map(q => q.y); const x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y); return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, besar: Math.max(x1 - x0, y1 - y0) }; }
+export function padankan(lukisan, bentuk) {
+  const l = kotak(lukisan), b = kotak(bentuk); if (l.besar < 8) return null;
+  const f = b.besar / l.besar;
+  return lukisan.map(s => s.map(p => ({ x: (p.x - l.cx) * f + b.cx, y: (p.y - l.cy) * f + b.cy })));
+}
+
+// Berapa bahagian bentuk dilalui mengikut turutan.
+function liput(sasaran, titik, tol) {
+  let k = 0, kena = 0;
+  for (const p of titik) for (let maju = true; maju && k < sasaran.length;) {
+    maju = false;
+    for (let j = 0; j < 3 && k + j < sasaran.length; j++) if (jarak(p, sasaran[k + j]) <= tol) { k += j + 1; kena++; maju = j === 0 && jarak(p, sasaran[k] || { x: 1e9, y: 0 }) <= tol * .5; break; }
+  }
+  return Math.min(1, kena / sasaran.length);
+}
+
+const MOD = { surih: { tol: 15, liputan: .82 }, pudar: { tol: 17, liputan: .78 }, sendiri: { tol: 18, liputan: .72 } };
+export function semak(bentuk, lukisanAsal, mod = 'surih') {
+  const { tol, liputan: had } = MOD[mod], gagal = (sebab, liputan = 0) => ({ lulus: false, sebab, liputan });
+  let lukisan = lukisanAsal.filter(s => s.length); if (!lukisan.length) return gagal('bentuk');
+  if (mod === 'sendiri') { lukisan = padankan(lukisan, bentuk); if (!lukisan) return gagal('bentuk'); }
+  const titik = lukisan.flatMap(s => rapat(s, 2)), sasaran = bentuk.flatMap(s => rapat(s, 6));
+  const liputan = liput(sasaran, titik, tol), songsang = liput([...sasaran].reverse(), titik, tol);
+  if (panjang(lukisan) > panjang(bentuk) * 2.3 + 20) return gagal('coret', liputan);
+  const sesat = titik.filter(p => !sasaran.some(q => jarak(p, q) <= tol * 1.3)).length / titik.length;
+  if (sesat > .22) return gagal('bentuk', liputan);
+  const mula = jarak(titik[0], sasaran[0]) <= tol * 1.7;
+  if (liputan >= had && mula) return { lulus: true, sebab: null, liputan };
+  if (songsang >= had && songsang > liputan) return gagal('arah', liputan);
+  return gagal(mula ? 'bentuk' : 'mula', liputan);
+}

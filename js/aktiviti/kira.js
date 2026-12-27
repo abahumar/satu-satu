@@ -1,0 +1,36 @@
+import { kocok, pilih1 } from '../kandungan.js'; import { el, kadTitik, papar, pilih, svgKata, taburan, tunggu } from '../skrin.js';
+const BENDA = ['🍎', '🐟', '🥭', '🌼', '🐤', '⭐'], pilihanN = (n, maks) => { const c = []; for (let i = 1; i <= maks; i++) if (i !== n) c.push(i); c.sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || Math.random() - .5); return kocok([n, c[0], c[1]]); };
+const kadN = (n, x) => ({ html: kadTitik(x), label: `${x} titik`, betul: x === n });
+
+async function nampak(n, ctx) {
+  const gmb = pilih1(BENDA), t = taburan(gmb, n);
+  papar(ctx, t); await ctx.sebut('arahan:nampak');
+  if (ctx.ajar) { await ctx.sebut('n:' + n); await tunggu(600); } else await tunggu(1200);
+  t.classList.add('tutup');
+  return pilih(ctx, { tanya: 'arahan:sama', atas: t, pilihan: kocok([1, 2, 3]).map(x => kadN(n, x)) });
+}
+async function bilang(n, ctx) {
+  const t = taburan(pilih1(BENDA), n, 'button'), b = [...t.children]; let k = 0;
+  papar(ctx, t); ctx.arah(() => ctx.sebut('arahan:bilang'));
+  await new Promise(res => b.forEach((x, i) => { x.setAttribute('aria-label', `Benda ${i + 1}`); x.onclick = async () => { if (x.disabled) return; x.disabled = true; x.classList.add('dibilang'); ctx.disentuh(); const akhir = ++k === n, s = ctx.sebut('n:' + k); if (akhir) { await s; await tunggu(400); res(); } }; }));
+  return pilih(ctx, { tanya: 'arahan:berapa', atas: t, pilihan: pilihanN(n, 5).map(x => kadN(n, x)) });
+}
+async function banding(jenis, ctx) {
+  let semua = true;
+  for (let i = 0; i < 2; i++) {
+    const g = pilih1(BENDA); let betul;
+    if (jenis === 'sama') { const n = 1 + Math.floor(Math.random() * 4); betul = await pilih(ctx, { tanya: 'arahan:sama', atas: taburan(g, n), pilihan: pilihanN(n, 5).map(x => kadN(n, x)) }); }
+    else {
+      const [a, z] = pilih1([[1, 3], [2, 4], [1, 4], [2, 5], [3, 5]]), n = jenis === 'lebih' ? z : a;
+      betul = await pilih(ctx, { tanya: 'arahan:' + jenis, kelas: 'dua', pilihan: kocok([a, z]).map(x => ({ html: taburan(g, x).outerHTML, label: `${x} benda`, betul: x === n })) });
+    }
+    semua &&= betul;
+  }
+  return semua;
+}
+async function angka(n, ctx) {
+  if (ctx.ajar) { const a = el('div', 'ajar', svgKata(n, { kelas: 'besar' })); a.append(taburan(pilih1(BENDA), n)); papar(ctx, a); await ctx.sebut(['arahan:iniAngka', 'n:' + n, 500, 'n:' + n]); await tunggu(500); }
+  if (!ctx.ajar && ctx.giliran % 2) return pilih(ctx, { tanya: 'arahan:cariBanyak', atas: svgKata(n, { kelas: 'besar' }), pilihan: pilihanN(n, 5).map(x => kadN(n, x)) });
+  return pilih(ctx, { tanya: ['arahan:cariAngka', 'n:' + n], pilihan: pilihanN(n, 5).map(x => ({ html: svgKata(x), label: String(x), betul: x === n })) });
+}
+export default { nampak: (n, c) => nampak(+n, c), bilang: (n, c) => bilang(+n, c), banding, angka: (n, c) => angka(+n, c) };

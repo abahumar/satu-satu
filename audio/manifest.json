@@ -1,0 +1,306 @@
+{
+ "bunyi:a": {
+  "fail": "bunyi-a.mp3",
+  "cap": "fe15604f6b33"
+ },
+ "bunyi:i": {
+  "fail": "bunyi-i.mp3",
+  "cap": "7c04db2bd2ff"
+ },
+ "bunyi:u": {
+  "fail": "bunyi-u.mp3",
+  "cap": "964d065ed6c4"
+ },
+ "bunyi:m": {
+  "fail": "bunyi-m.mp3",
+  "cap": "7ccbc1b18cae"
+ },
+ "bunyi:b": {
+  "fail": "bunyi-b.mp3",
+  "cap": "612a3be3b503"
+ },
+ "suku:ma": {
+  "fail": "suku-ma.mp3",
+  "cap": "0bb0f7130233"
+ },
+ "suku:mi": {
+  "fail": "suku-mi.mp3",
+  "cap": "55c0d936ba0c"
+ },
+ "suku:mu": {
+  "fail": "suku-mu.mp3",
+  "cap": "857d9453192d"
+ },
+ "suku:ba": {
+  "fail": "suku-ba.mp3",
+  "cap": "3a4b8e9ab130"
+ },
+ "suku:bi": {
+  "fail": "suku-bi.mp3",
+  "cap": "99457ea24426"
+ },
+ "suku:bu": {
+  "fail": "suku-bu.mp3",
+  "cap": "e2cbce167359"
+ },
+ "kata:meja": {
+  "fail": "kata-meja.mp3",
+  "cap": "fc5f47b10926"
+ },
+ "kata:kera": {
+  "fail": "kata-kera.mp3",
+  "cap": "13ce332c03e7"
+ },
+ "kata:ibu": {
+  "fail": "kata-ibu.mp3",
+  "cap": "e18bf767cfdf"
+ },
+ "kata:mama": {
+  "fail": "kata-mama.mp3",
+  "cap": "7ab2f11fb67a"
+ },
+ "kata:ubi": {
+  "fail": "kata-ubi.mp3",
+  "cap": "60bde64f440d"
+ },
+ "kata:bumi": {
+  "fail": "kata-bumi.mp3",
+  "cap": "072d112754c3"
+ },
+ "kata:bas": {
+  "fail": "kata-bas.mp3",
+  "cap": "9945ae41d0f3"
+ },
+ "kata:jam": {
+  "fail": "kata-jam.mp3",
+  "cap": "2d18f987e3d5"
+ },
+ "kata:bola": {
+  "fail": "kata-bola.mp3",
+  "cap": "dd543dfac147"
+ },
+ "kata:ikan": {
+  "fail": "kata-ikan.mp3",
+  "cap": "f077a6e56b6a"
+ },
+ "kata:kereta": {
+  "fail": "kata-kereta.mp3",
+  "cap": "65bb65ed87e5"
+ },
+ "kata:kelapa": {
+  "fail": "kata-kelapa.mp3",
+  "cap": "f0e126a6ce90"
+ },
+ "kata:ayam": {
+  "fail": "kata-ayam.mp3",
+  "cap": "dcb0d1e818eb"
+ },
+ "kata:api": {
+  "fail": "kata-api.mp3",
+  "cap": "b8d4d295c744"
+ },
+ "kata:awan": {
+  "fail": "kata-awan.mp3",
+  "cap": "8a932da5761d"
+ },
+ "kata:itik": {
+  "fail": "kata-itik.mp3",
+  "cap": "577daa74e4ec"
+ },
+ "kata:ular": {
+  "fail": "kata-ular.mp3",
+  "cap": "f326be482d5d"
+ },
+ "kata:udang": {
+  "fail": "kata-udang.mp3",
+  "cap": "08d78d864d52"
+ },
+ "kata:mata": {
+  "fail": "kata-mata.mp3",
+  "cap": "2068002a6418"
+ },
+ "kata:mangga": {
+  "fail": "kata-mangga.mp3",
+  "cap": "423395b4e78b"
+ },
+ "kata:madu": {
+  "fail": "kata-madu.mp3",
+  "cap": "342dca5ac107"
+ },
+ "kata:baju": {
+  "fail": "kata-baju.mp3",
+  "cap": "0e3bdba62db4"
+ },
+ "kata:buku": {
+  "fail": "kata-buku.mp3",
+  "cap": "6a5cf2b0230f"
+ },
+ "kata:bulan": {
+  "fail": "kata-bulan.mp3",
+  "cap": "27a6aad1497d"
+ },
+ "n:1": {
+  "fail": "n-1.mp3",
+  "cap": "767ead0e5c18"
+ },
+ "n:2": {
+  "fail": "n-2.mp3",
+  "cap": "06488e8b2462"
+ },
+ "n:3": {
+  "fail": "n-3.mp3",
+  "cap": "bce475803cc4"
+ },
+ "n:4": {
+  "fail": "n-4.mp3",
+  "cap": "a056d2d28cb7"
+ },
+ "n:5": {
+  "fail": "n-5.mp3",
+  "cap": "432468a677d0"
+ },
+ "arahan:mula": {
+  "fail": "arahan-mula.mp3",
+  "cap": "e0afcb3132c8"
+ },
+ "arahan:ulang": {
+  "fail": "arahan-ulang.mp3",
+  "cap": "787b16f274a4"
+ },
+ "arahan:bagus": {
+  "fail": "arahan-bagus.mp3",
+  "cap": "c56461c541e5"
+ },
+ "arahan:bagus2": {
+  "fail": "arahan-bagus2.mp3",
+  "cap": "02471f040a78"
+ },
+ "arahan:cubaLagi": {
+  "fail": "arahan-cubaLagi.mp3",
+  "cap": "bc7223df2504"
+ },
+ "arahan:bersama": {
+  "fail": "arahan-bersama.mp3",
+  "cap": "eb852fbb3a46"
+ },
+ "arahan:tepuk": {
+  "fail": "arahan-tepuk.mp3",
+  "cap": "1723b3eaab14"
+ },
+ "arahan:tepukTunjuk": {
+  "fail": "arahan-tepukTunjuk.mp3",
+  "cap": "f9247e915c25"
+ },
+ "arahan:awal": {
+  "fail": "arahan-awal.mp3",
+  "cap": "c2e7cd1ce4e5"
+ },
+ "arahan:iniBunyi": {
+  "fail": "arahan-iniBunyi.mp3",
+  "cap": "ebde7b3f737e"
+ },
+ "arahan:cariHuruf": {
+  "fail": "arahan-cariHuruf.mp3",
+  "cap": "050805e09ce8"
+ },
+ "arahan:cariGambar": {
+  "fail": "arahan-cariGambar.mp3",
+  "cap": "7ac5170281ae"
+ },
+ "arahan:cantum": {
+  "fail": "arahan-cantum.mp3",
+  "cap": "ae62e563847b"
+ },
+ "arahan:cariSuku": {
+  "fail": "arahan-cariSuku.mp3",
+  "cap": "2e733cdee9cd"
+ },
+ "arahan:susun": {
+  "fail": "arahan-susun.mp3",
+  "cap": "ce76d9be1d4e"
+ },
+ "arahan:baca": {
+  "fail": "arahan-baca.mp3",
+  "cap": "c9ec66e939d7"
+ },
+ "arahan:iniPerkataan": {
+  "fail": "arahan-iniPerkataan.mp3",
+  "cap": "310d47fd555c"
+ },
+ "arahan:tengok": {
+  "fail": "arahan-tengok.mp3",
+  "cap": "31f1a8818b00"
+ },
+ "arahan:surih": {
+  "fail": "arahan-surih.mp3",
+  "cap": "8e6f3efeacf9"
+ },
+ "arahan:pudar": {
+  "fail": "arahan-pudar.mp3",
+  "cap": "d54bb569a4fb"
+ },
+ "arahan:sendiri": {
+  "fail": "arahan-sendiri.mp3",
+  "cap": "58cb720a2900"
+ },
+ "arahan:salahMula": {
+  "fail": "arahan-salahMula.mp3",
+  "cap": "25e150f39a77"
+ },
+ "arahan:salahArah": {
+  "fail": "arahan-salahArah.mp3",
+  "cap": "0a9dc254f5a8"
+ },
+ "arahan:salahBentuk": {
+  "fail": "arahan-salahBentuk.mp3",
+  "cap": "d52cb8a85c25"
+ },
+ "arahan:nampak": {
+  "fail": "arahan-nampak.mp3",
+  "cap": "7458c3d3a0c0"
+ },
+ "arahan:bilang": {
+  "fail": "arahan-bilang.mp3",
+  "cap": "d6bce1e40d2d"
+ },
+ "arahan:berapa": {
+  "fail": "arahan-berapa.mp3",
+  "cap": "2c88be009079"
+ },
+ "arahan:lebih": {
+  "fail": "arahan-lebih.mp3",
+  "cap": "fb0b1846b25a"
+ },
+ "arahan:kurang": {
+  "fail": "arahan-kurang.mp3",
+  "cap": "cddf1f6e1a85"
+ },
+ "arahan:sama": {
+  "fail": "arahan-sama.mp3",
+  "cap": "07bb81228b99"
+ },
+ "arahan:iniAngka": {
+  "fail": "arahan-iniAngka.mp3",
+  "cap": "90500a7d6181"
+ },
+ "arahan:cariAngka": {
+  "fail": "arahan-cariAngka.mp3",
+  "cap": "77d99ea897f6"
+ },
+ "arahan:cariBanyak": {
+  "fail": "arahan-cariBanyak.mp3",
+  "cap": "ebb9084fa8f2"
+ },
+ "arahan:luar": {
+  "fail": "arahan-luar.mp3",
+  "cap": "6bf2a1c86430"
+ },
+ "arahan:tamat": {
+  "fail": "arahan-tamat.mp3",
+  "cap": "ec06cc8cba44"
+ },
+ "arahan:bukuKosong": {
+  "fail": "arahan-bukuKosong.mp3",
+  "cap": "92f3fa3bbce2"
+ }
+}
