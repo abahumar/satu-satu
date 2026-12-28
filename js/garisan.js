@@ -15,6 +15,10 @@ export const BENTUK = {
   b: [g(27, 10, 27, 100), lengkok(52, 75, 25, 25, -145, 215)],
   s: [[...lengkok(50, 63, 19, 13, -30, -270), ...lengkok(50, 88, 20, 12, -90, 150)]],
   k: [g(27, 10, 27, 100), g(66, 50, 29, 77, 70, 100)],
+  // Hujung melengkung membezakan l daripada angka 1.
+  t: [[...g(47, 18, 47, 88), ...lengkok(58, 88, 11, 12, 180, 70)], g(29, 50, 68, 50)],
+  l: [[...g(45, 10, 45, 88), ...lengkok(56, 88, 11, 12, 180, 70)]],
+  n: [g(27, 50, 27, 100), [...lengkok(50, 73, 23, 23, 180, 360), ...g(73, 100)]],
   0: [lengkok(50, 55, 27, 45, -90, -450)],
   1: [g(50, 10, 50, 100)],
   2: [[...lengkok(50, 34, 24, 24, -165, 20), ...g(26, 100, 76, 100)]],
@@ -62,16 +66,19 @@ function liput(sasaran, titik, tol) {
 
 const MOD = { surih: { tol: 15, liputan: .82 }, pudar: { tol: 17, liputan: .78 }, sendiri: { tol: 18, liputan: .72 } };
 // Bentuk kecil atau hampir serupa (contohnya 6 dan 0) perlukan toleransi lebih rapat dalam mod sendiri supaya bentuk lain tidak diterima.
-const RAPAT = new Map([[BENTUK.s, .6], [BENTUK[0], .6], [BENTUK[6], .6], [BENTUK[9], .8]]);
+const RAPAT = new Map([[BENTUK.s, .6], [BENTUK[0], .6], [BENTUK[6], .6], [BENTUK[9], .8], [BENTUK.n, .8], [BENTUK.t, .7], [BENTUK.l, .9]]);
+// l ditulis sekali jalan. Garis tambahan hanya diterima jika menyambung garis tadi, supaya t dan k tidak diterima sebagai l.
+const bersambung = s => s.every((g, i) => !i || panjang([g]) < 12 || jarak(g[0], s[i - 1].at(-1)) <= 18);
 export function semak(bentuk, lukisanAsal, mod = 'surih') {
   const { tol: asas, liputan: had } = MOD[mod], tol = asas * (mod === 'sendiri' && RAPAT.get(bentuk) || 1), gagal = (sebab, liputan = 0) => ({ lulus: false, sebab, liputan });
   let lukisan = lukisanAsal.filter(s => s.length); if (!lukisan.length) return gagal('bentuk');
-  if (mod === 'sendiri') { lukisan = padankan(lukisan, bentuk); if (!lukisan) return gagal('bentuk'); }
+  if (mod === 'sendiri') { lukisan = padankan(lukisan, bentuk); if (!lukisan || (bentuk === BENTUK.l && !bersambung(lukisan))) return gagal('bentuk'); }
   const titik = lukisan.flatMap(s => rapat(s, 2)), sasaran = bentuk.flatMap(s => rapat(s, 6));
   const liputan = liput(sasaran, titik, tol), songsang = liput([...sasaran].reverse(), titik, tol);
   if (panjang(lukisan) > panjang(bentuk) * 2.3 + 20) return gagal('coret', liputan);
+  // Kaki tengah m ialah satu-satunya beza daripada n, jadi had sesat n lebih ketat.
   const sesat = titik.filter(p => !sasaran.some(q => jarak(p, q) <= tol * 1.3)).length / titik.length;
-  if (sesat > .22) return gagal('bentuk', liputan);
+  if (sesat > (mod === 'sendiri' && bentuk === BENTUK.n ? .12 : .22)) return gagal('bentuk', liputan);
   const mula = jarak(titik[0], sasaran[0]) <= tol * 1.7;
   if (liputan >= had && mula) return { lulus: true, sebab: null, liputan };
   if (songsang >= had && songsang > liputan) return gagal('arah', liputan);

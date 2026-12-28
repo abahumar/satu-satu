@@ -49,10 +49,10 @@ export function pilih(ctx, { tanya, atas, pilihan, kelas = '' }) {
 }
 
 // Susun kepingan mengikut turutan. Kepingan: [{html, label}], gangguan: sama.
-export function susun(ctx, { tanya, atas, kepingan, gangguan = [] }) {
+export function susun(ctx, { tanya, atas, kepingan, gangguan = [], kelas = '', dahulu }) {
   return new Promise(res => {
     let di = 0, salah = 0, silap = 0, kunci = true;
-    const slot = el('div', 'slot'), kotak = el('div', 'pilihan kepingan'); kepingan.forEach(() => slot.append(el('span', 'lubang')));
+    const slot = el('div', `slot ${kelas}`), kotak = el('div', `pilihan kepingan ${kelas}`); if (dahulu) slot.append(dahulu); const lubang = kepingan.map(() => { const l = el('span', 'lubang'); slot.append(l); return l; });
     const semua = kocok([...kepingan, ...gangguan]).map(k => { const b = el('button', 'jubin', k.html); b.setAttribute('aria-label', k.label); b.dataset.l = k.label; kotak.append(b); b.onclick = () => tekan(k, b); return b; });
     papar(ctx, atas && el('div', 'atas', atas), slot, kotak); ctx.arah(() => ctx.sebut(tanya)); setTimeout(() => { kunci = false; }, 400);
     async function tekan(k, b) {
@@ -62,7 +62,7 @@ export function susun(ctx, { tanya, atas, kepingan, gangguan = [] }) {
         if (silap >= 2) { semua.find(x => !x.disabled && x.dataset.l === kepingan[di].label).classList.add('bersama'); ctx.sebut('arahan:bersama'); } else ctx.sebut(['arahan:cubaLagi', ...[].concat(tanya)]);
         return;
       }
-      silap = 0; b.classList.remove('bersama'); b.disabled = true; b.classList.add('diguna'); slot.children[di].innerHTML = k.html; slot.children[di].classList.add('isi'); di++;
+      silap = 0; b.classList.remove('bersama'); b.disabled = true; b.classList.add('diguna'); lubang[di].innerHTML = k.html; lubang[di].classList.add('isi'); di++;
       if (di === kepingan.length) { kunci = true; await pujian(ctx); await tunggu(350); res(salah === 0); }
     }
   });
