@@ -70,11 +70,12 @@ const kira = [
 export const ITEM = [...baca, ...kira, ...tulis];
 export const CARI = Object.fromEntries(ITEM.map(i => [i.id, i]));
 
-// Tahap app yang boleh dibuka awal oleh ibu bapa, dan tahap item yang sepadan bagi setiap kemahiran.
+// Tahap app yang boleh dipilih oleh ibu bapa, dan tahap item tertinggi yang sepadan bagi setiap kemahiran.
 export const TAHAP_APP = {
+  1: { nama: 'Huruf a, i, u, m, b dan nombor 1 hingga 5', baca: 1, tulis: 1, kira: 3 },
   2: { nama: 'Huruf s dan k, ayat pendek, dan nombor 6 hingga 10', baca: 2, tulis: 2, kira: 4 },
 };
-export const tahapApp = i => Math.max(1, ...Object.keys(TAHAP_APP).map(Number).filter(n => i.tahap >= TAHAP_APP[n][i.kemahiran]));
+export const tahapApp = i => Object.keys(TAHAP_APP).map(Number).find(n => i.tahap <= TAHAP_APP[n][i.kemahiran]);
 
 // Aktiviti tanpa skrin. Dibaca oleh ibu bapa, dibuat bersama anak. `perlu`: hanya selepas anak bermula dengan perkara itu.
 export const LUAR = [
