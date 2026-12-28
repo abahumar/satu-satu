@@ -53,26 +53,30 @@ test('aktiviti bersama ibu bapa Tahap 2 tidak muncul awal', () => {
   for (let n = 0; n < 20; n++) assert.ok(!LUAR[bina({ rekod: {}, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti].perlu);
   const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H), 'huruf:t': jawab(null, true, H), 'urut:10': jawab(null, true, H) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
 });
-test('ibu bapa membuka Tahap 2 awal: sesi bermula dengan s, kemudian asas yang diperlukan', () => {
-  assert.ok(!baharu(bina({ rekod: {}, bukaTahap: {} }, H, semua)).some(i => tahapApp(CARI[i]) > 1));
-  assert.ok(['awal:s', 'huruf:s', 'bilang:6'].every(i => baharu(bina({ rekod: {}, bukaTahap: { 2: true } }, H, semua)).includes(i)));
-  const r = jalan(40, () => true, () => true, semua, { rekod: {}, bukaTahap: { 2: true } }), mula = i => r.k.rekod[i]?.mula;
+test('ibu bapa memilih Tahap 2 awal: sesi bermula dengan s, kemudian asas yang diperlukan', () => {
+  assert.ok(!baharu(bina({ rekod: {}, pilihTahap: 0 }, H, semua)).some(i => tahapApp(CARI[i]) > 1));
+  assert.ok(['awal:s', 'huruf:s', 'bilang:6'].every(i => baharu(bina({ rekod: {}, pilihTahap: 2 }, H, semua)).includes(i)));
+  const r = jalan(40, () => true, () => true, semua, { rekod: {}, pilihTahap: 2 }), mula = i => r.k.rekod[i]?.mula;
   assert.ok(mula('kata:susu') && mula('ayat:susu'), 'sampai ke ayat'); assert.ok(mula('huruf:a') && !(mula('tepuk:3') < mula('huruf:a')), 'asas didahulukan');
   for (const s of r.sesi) assert.ok(baharu(s).length <= 4);
 });
-test('Tahap 2 ditutup semula: tidak muncul dalam sesi, rekod kekal, dan kembali bila dibuka', () => {
-  const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, bukaTahap: { 2: true } }), d = tambahHari(H, 6), ada = s => s.langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) > 1);
-  assert.ok(k.rekod['huruf:s']); assert.ok(!ada(bina({ ...k, bukaTahap: { 2: false } }, d, semua))); assert.ok(ada(bina(k, d, semua)));
+test('Tahap 1 dipilih semula: Tahap 2 tidak muncul dalam sesi, rekod kekal, dan kembali bila dipilih', () => {
+  const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, pilihTahap: 2 }), d = tambahHari(H, 6), ada = s => s.langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) > 1);
+  assert.ok(k.rekod['huruf:s']); assert.ok(!ada(bina({ ...k, pilihTahap: 1 }, d, semua))); assert.ok(ada(bina(k, d, semua)));
 });
-test('ibu bapa membuka Tahap 3 awal: sampai ke ayat baharu; ditutup semula, tidak muncul', () => {
-  const r = jalan(60, () => true, () => true, semua, { rekod: {}, bukaTahap: { 3: true } }); assert.ok(r.k.rekod['huruf:t'] && r.k.rekod['ayat:nasi']);
-  const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, bukaTahap: { 3: true } });
-  assert.ok(!bina({ ...k, bukaTahap: { 3: false } }, tambahHari(H, 6), semua).langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) === 3));
+test('ibu bapa memilih Tahap 3 awal: sampai ke ayat baharu; Tahap 2 dipilih semula, tidak muncul', () => {
+  const r = jalan(60, () => true, () => true, semua, { rekod: {}, pilihTahap: 3 }); assert.ok(r.k.rekod['huruf:t'] && r.k.rekod['ayat:nasi']);
+  const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, pilihTahap: 3 });
+  assert.ok(!bina({ ...k, pilihTahap: 2 }, tambahHari(H, 6), semua).langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) === 3));
 });
-test('suis tidak menutup tahap yang sudah dicapai', () => {
+test('pilih Tahap 1: permulaan ikut turutan biasa, dan anak yang sudah maju kekal dalam Tahap 1', () => {
+  assert.deepEqual(baharu(bina({ rekod: {}, pilihTahap: 1 }, H, semua)), baharu(bina(kos(), H, semua)));
   const { k } = jalan(120, () => true, () => true);
-  for (const m of ['baca', 'tulis', 'kira']) { const t = tahapSemasa(m, k.rekod); assert.ok(t >= TAHAP_APP[2][m]); assert.equal(tahapDibuka(m, { ...k, bukaTahap: { 2: false, 3: false } }), t); }
+  for (const m of ['baca', 'tulis', 'kira']) assert.equal(tahapDibuka(m, { ...k, pilihTahap: 1 }), TAHAP_APP[1][m]);
+  const q = bina({ ...k, pilihTahap: 1 }, tambahHari(H, 200), semua).langkah.flatMap(l => l.soalan); assert.ok(q.length); assert.ok(q.every(x => tahapApp(CARI[x.id]) === 1));
+  assert.ok(tahapSemasa('baca', k.rekod) > 1);
 });
+test('setiap aktiviti ada tahap app', () => { for (const i of ITEM) assert.ok(tahapApp(i), i.id); });
 let benih = 7; const rawak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
 test('simulasi 30 hari: cepat, perlahan, kerap tertinggal', () => {
   const c = jalan(30, () => true, () => true), p = jalan(30, () => rawak() < .65, () => true), t = jalan(30, () => rawak() < .85, n => n % 3 === 0);

@@ -18,7 +18,7 @@ function kemajuan(isi) {
   for (const k of Object.keys(NAMA)) {
     const milik = ITEM.filter(i => i.kemahiran === k), t = tahapDibuka(k, K.data), kumpulan = { 'Tersangkut': [], 'Sedang dipelajari': [], 'Dikuasai': [] };
     for (const i of milik) { const r = rekod[i.id]; if (r) kumpulan[r.dikuasai ? 'Dikuasai' : tersangkut(r) ? 'Tersangkut' : 'Sedang dipelajari'].push(i); }
-    const s = el('section', 'ib-kemahiran', `<h2>${NAMA[k]}</h2><p>Sekarang: ${TAHAP[k][t]}${t > tahapSemasa(k, rekod) ? ' (dibuka oleh anda)' : ''}. Dikuasai ${kumpulan.Dikuasai.length} daripada ${milik.length}.</p>`);
+    const s = el('section', 'ib-kemahiran', `<h2>${NAMA[k]}</h2><p>Sekarang: ${TAHAP[k][t]}${t !== tahapSemasa(k, rekod) ? ' (dipilih oleh anda)' : ''}. Dikuasai ${kumpulan.Dikuasai.length} daripada ${milik.length}.</p>`);
     for (const [n, a] of Object.entries(kumpulan)) if (a.length) s.append(el('h3', '', n), el('ul', 'cip ' + n.split(' ')[0].toLowerCase(), a.map(i => `<li>${i.nama}</li>`).join('')));
     isi.append(s);
   }
@@ -26,24 +26,28 @@ function kemajuan(isi) {
   isi.append(el('p', 'nota', 'Satu perkara dikira dikuasai bila anak betul pada percubaan pertama selepas 1, 3 dan 7 hari.'));
 }
 
-// Ibu bapa boleh membuka tahap seterusnya lebih awal. Tanpa suis ini, tahap dibuka sendiri bila anak bersedia.
-function halamanTahap(isi) {
-  isi.append(el('p', '', 'Biasanya app membuka tahap seterusnya sendiri, selepas 80% tahap sebelumnya betul pada dua hari berlainan. Hidupkan suis ini jika anda mahu sesi harian anak mula dengan tahap itu sekarang.'));
-  const status = el('p', 'status'); status.setAttribute('role', 'status');
-  for (const [n, a] of Object.entries(TAHAP_APP)) {
-    const sampai = Object.keys(NAMA).filter(k => tahapSemasa(k, K.data.rekod) >= a[k]).map(k => NAMA[k]), baki = belumLulus(+n);
-    const s = el('section', 'suis', `<label><input type="checkbox" role="switch"${K.data.bukaTahap[n] ? ' checked' : ''}> <span><strong>Buka Tahap ${n} sekarang</strong><br>${a.nama}</span></label>`);
-    s.append(el('p', 'nota', sampai.length ? `Sudah dicapai oleh anak: ${sampai.join(', ')}. Bahagian ini kekal dibuka walaupun suis dimatikan.` : 'Anak belum sampai ke tahap ini. Huruf dan nombor asas yang diperlukan akan diajar bersama.'));
-    if (baki) { const b = el('div', 'amaran', `<p>${baki} bunyi Tahap ${n} belum diluluskan, jadi hurufnya masih terkunci.</p>`), g = el('button', '', 'Buka halaman suara'); g.onclick = () => { tab = 'suara'; bukaIbuBapa(); }; b.append(g); s.append(b); }
-    s.querySelector('input').onchange = e => {
-      K.data.bukaTahap = { ...K.data.bukaTahap, [n]: e.target.checked };
-      const h = hariIni(), x = K.data.sesi, bermula = x?.tarikh === h && (x.siap || x.di.soalan > 0 || Object.values(K.data.rekod).some(r => r.akhir === h));
-      if (!bermula) K.data.sesi = null; // Sesi hari ini disusun semula.
-      status.textContent = !simpan() ? 'Tetapan tidak dapat disimpan. Semak ruang storan peranti.' : `Tahap ${n} ${e.target.checked ? 'dibuka' : 'kembali automatik'}. ${bermula ? 'Sesi hari ini sudah bermula, jadi perubahan ini berkuat kuasa esok.' : 'Sesi hari ini sudah disusun semula.'}`;
-    };
-    isi.append(s);
+// Pilihan tahap, digunakan pada skrin utama dan tab Tahap. Memilih tahap lain menyusun sesi baharu serta-merta.
+export const namaTahap = () => TAHAP_APP[K.data.pilihTahap] ? `Tahap ${K.data.pilihTahap}` : 'Automatik';
+function senaraiTahap(selepas) {
+  const kini = TAHAP_APP[K.data.pilihTahap] ? +K.data.pilihTahap : 0, d = el('div', 'tahap-pilih');
+  const semua = [[0, 'Automatik', 'App memilih mengikut kemajuan anak (disyorkan)'], ...Object.entries(TAHAP_APP).map(([n, a]) => [+n, `Tahap ${n}`, a.nama])];
+  for (const [n, tajuk, nama] of semua) {
+    const baki = n ? belumLulus(n) : 0, b = el('button', n === kini ? 'dipilih' : '', `<strong>${tajuk}${n === kini ? ' ✓' : ''}</strong><span>${nama}</span>${baki ? `<em>${baki} bunyi belum lulus. Buka Ibu bapa → Suara.</em>` : ''}`);
+    b.setAttribute('aria-pressed', String(n === kini));
+    b.onclick = () => { if (n !== kini) { K.data.pilihTahap = n; K.data.sesi = null; simpan(); } selepas(n !== kini); };
+    d.append(b);
   }
-  isi.append(status);
+  return d;
+}
+function halamanTahap(isi) {
+  const status = el('p', 'status'); status.setAttribute('role', 'status');
+  isi.append(el('p', '', 'Pilih tahap untuk sesi harian anak. Bila anda menukar tahap, sesi baharu disusun serta-merta. Kemajuan anak tidak dipadam.'),
+    senaraiTahap(tukar => { bukaIbuBapa(); if (tukar) document.querySelector('.ib .status').textContent = `${namaTahap()} dipilih. Sesi baharu sudah disusun.`; }), status);
+}
+// Menu dari skrin utama: selepas memilih, terus kembali ke skrin utama.
+export function menuTahap() {
+  const k = el('section', 'luar', '<p class="untuk">Untuk ibu bapa</p><h1>Pilih tahap</h1>'), tutup = el('button', 'langkau', 'Kembali'), b = el('div', 'luar-butang');
+  tutup.onclick = () => rumah(); b.append(tutup); k.append(senaraiTahap(() => rumah()), b); skrin('luar-skrin', k);
 }
 const tarikh = t => new Date(t + 'T12:00').toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -90,7 +94,7 @@ function cuba(isi) {
   isi.append(el('p', '', 'Cuba mana-mana aktiviti. Jawapan di sini tidak mengubah kemajuan anak.'));
   for (const k of Object.keys(NAMA)) {
     isi.append(el('h2', '', NAMA[k]));
-    for (const n of [1, ...Object.keys(TAHAP_APP).map(Number)]) {
+    for (const n of Object.keys(TAHAP_APP).map(Number)) {
       const g = el('div', 'cuba'); for (const i of ITEM.filter(i => i.kemahiran === k && tahapApp(i) === n)) { const b = el('button', 'sekunder', i.nama); b.disabled = !bolehGuna(i); if (b.disabled) b.title = 'Klip bunyi belum diluluskan'; b.onclick = async () => { await jalankan(i.id, { ajar: !i.cubaDulu, uji: true, balik: bukaIbuBapa }); bukaIbuBapa(); }; g.append(b); }
       isi.append(el('h3', '', `Tahap ${n}`), g);
     }
