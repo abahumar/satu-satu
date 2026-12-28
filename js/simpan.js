@@ -1,5 +1,5 @@
 const KUNCI = 'satu-satu';
-const kosong = () => ({ versi: 1, rekod: {}, sesi: null, tulisan: {}, klipLulus: {}, buku: [], semakan: [], sejarah: [], kiraanSesi: 0 });
+const kosong = () => ({ versi: 1, rekod: {}, sesi: null, tulisan: {}, klipLulus: {}, buku: [], semakan: [], sejarah: [], kiraanSesi: 0, bukaTahap: {} });
 const objek = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const sah = x => objek(x) && x.versi === 1 && objek(x.rekod) && Object.values(x.rekod).every(objek);
 
