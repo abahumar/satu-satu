@@ -62,6 +62,12 @@ svg{display:block}
 .kertas .panah{display:none;stroke:var(--sungai);stroke-width:2.2}.kertas .panah.kini{display:inline}.kertas .contoh{stroke:var(--sungai);stroke-width:9}.kertas .dakwat{stroke:var(--raya);stroke-width:8}.mula{fill:#1e9e57;pointer-events:none}.kertas.betul{background:#e4f4dc}
 .kanan{display:flex;gap:12px;align-items:center}.padam svg{width:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.padam{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#fff;font-size:32px;line-height:1;border-bottom:5px solid var(--garis)}
 
+.lukis{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.16em}
+.garis-nombor{display:flex;justify-content:center;width:100%;max-width:980px;border-bottom:8px solid var(--sungai);padding-bottom:10px}.garis-nombor span{flex:1 1 0;min-width:0;display:grid;place-items:center;padding:clamp(3px,1vw,10px);border-radius:14px;position:relative}
+.garis-nombor span::after{content:"";position:absolute;bottom:-18px;width:5px;height:16px;border-radius:3px;background:var(--sungai)}.garis-nombor .aksara{height:clamp(34px,9vmin,84px)}.garis-nombor .hilang{border:4px dashed var(--raya);background:#fff}
+.garis-nombor .sebut{background:var(--mangga)}.garis-nombor .jawapan{background:#bfe5b1}
+.slot.nombor{gap:clamp(4px,1vw,14px);width:100%;justify-content:center}.nombor .lubang{flex:0 1 130px;min-width:0;width:auto;padding:4px;border-radius:14px}.nombor .aksara{height:clamp(38px,9vmin,84px)}.pilihan.nombor{gap:clamp(6px,1.5vw,20px)}.nombor .jubin{flex-basis:150px;padding:4px}
+
 /* Luar skrin, buku, pagar */
 .luar-skrin,.pagar-skrin{align-items:center;justify-content:center}.luar-skrin{overflow:auto;justify-content:flex-start}.luar{flex:none;margin:auto;width:min(620px,100%);background:#fff;border-radius:26px;border-bottom:8px solid var(--garis);padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:14px;font-size:clamp(18px,2.4vmin,21px)}
 .luar .untuk{margin:0;font-weight:600;color:#1f5a38}.luar .gambar{font-size:clamp(54px,11vmin,92px)}.luar h1{margin:0;font-size:clamp(28px,5vmin,38px);line-height:1.2}

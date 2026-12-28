@@ -1,4 +1,4 @@
-import { kocok, pilih1 } from '../kandungan.js'; import { el, kadTitik, papar, pilih, svgKata, taburan, tunggu } from '../skrin.js';
+import { kocok, pilih1 } from '../kandungan.js'; import { el, kadTitik, papar, pilih, susun, svgKata, taburan, tunggu } from '../skrin.js';
 const BENDA = ['🍎', '🐟', '🥭', '🌼', '🐤', '⭐'], pilihanN = (n, maks) => { const c = []; for (let i = n ? 1 : 0; i <= maks; i++) if (i !== n) c.push(i); c.sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || Math.random() - .5); return kocok([n, c[0], c[1]]); };
 const had = n => n > 5 ? 10 : 5;
 const kadN = (n, x) => ({ html: kadTitik(x), label: `${x} titik`, betul: x === n });
@@ -34,4 +34,42 @@ async function angka(n, ctx) {
   if (!ctx.ajar && ctx.giliran % 2) return pilih(ctx, { tanya: 'arahan:cariBanyak', atas: svgKata(n, { kelas: 'besar' }), pilihan: pilihanN(n, had(n)).map(x => kadN(n, x)) });
   return pilih(ctx, { tanya: ['arahan:cariAngka', 'n:' + n], pilihan: pilihanN(n, had(n)).map(x => ({ html: svgKata(x), label: String(x), betul: x === n })) });
 }
-export default { nampak: (n, c) => nampak(+n, c), bilang: (n, c) => bilang(+n, c), banding, angka: (n, c) => angka(+n, c) };
+const kadAngka = n => ({ html: svgKata(n), label: String(n) }), rawak = (a, z) => a + Math.floor(Math.random() * (z - a + 1));
+const garis = (a, z, hilang = null) => el('div', 'garis-nombor', Array.from({ length: z - a + 1 }, (_, i) => `<span data-n="${a + i}"${a + i === hilang ? ' class="hilang"' : ''}>${a + i === hilang ? '' : svgKata(a + i)}</span>`).join(''));
+// Menyebut nombor satu demi satu sambil menyerlahkannya. Memulangkan false jika suara dibatalkan.
+async function sebutGaris(ctx, g, dari, ke) {
+  for (let n = dari; n <= ke; n++) { const s = g.querySelector(`[data-n="${n}"]`); s.classList.add('sebut'); const terus = await ctx.sebut(['n:' + n, 150]); s.classList.remove('sebut'); if (!terus) return false; }
+  return true;
+}
+async function urut(had, ctx) {
+  const mula = had - 5;
+  if (ctx.ajar) { const g = garis(0, had); papar(ctx, g); if (!await ctx.sebut('arahan:garis') || !await sebutGaris(ctx, g, 0, had)) return false; await tunggu(500); }
+  const dahulu = el('span', 'lubang isi', svgKata(mula));
+  return susun(ctx, { tanya: ['arahan:urut', 'n:' + mula], kelas: 'nombor', dahulu, kepingan: [1, 2, 3, 4, 5].map(i => kadAngka(mula + i)) });
+}
+async function hilang(had, ctx) {
+  const mula = had - 5; let semua = true, lalu = null;
+  for (let i = 0; i < 2; i++) {
+    let n; do n = rawak(mula + 1, had - 1); while (n === lalu); lalu = n;
+    if (ctx.ajar && !i) { const g = garis(mula, had); papar(ctx, g); if (!await ctx.sebut('arahan:garis') || !await sebutGaris(ctx, g, mula, had)) return false; await tunggu(400); }
+    semua = await pilih(ctx, { tanya: 'arahan:hilang', atas: garis(mula, had, n), pilihan: pilihanN(n, 10).map(x => ({ ...kadAngka(x), betul: x === n })) }) && semua;
+  }
+  return semua;
+}
+// Jiran di sebelah yang salah sentiasa menjadi pilihan, supaya "selepas" dan "sebelum" benar-benar dibezakan.
+async function jiran(arah, had, ctx) {
+  const mula = had - 5, beza = arah === 'selepas' ? 1 : -1; let semua = true, lalu = null;
+  for (let i = 0; i < 2; i++) {
+    let n; do n = rawak(mula + 1, had - 1); while (n === lalu); lalu = n;
+    const jawapan = n + beza, tanya = ['arahan:' + arah, 'n:' + n];
+    if (ctx.ajar && !i) {
+      const g = garis(mula, had), serlah = x => g.querySelector(`[data-n="${x}"]`).classList; papar(ctx, g); serlah(n).add('sebut'); if (!await ctx.sebut([...tanya, 400])) return false;
+      serlah(n).remove('sebut'); serlah(jawapan).add('jawapan'); if (!await ctx.sebut(['n:' + jawapan, 700])) return false;
+    }
+    const jauh = pilih1([n + 2 * beza, n - 2 * beza].filter(x => x >= 0 && x <= 10));
+    semua = await pilih(ctx, { tanya, atas: svgKata(n, { kelas: 'besar' }), pilihan: kocok([jawapan, n - beza, jauh]).map(x => ({ ...kadAngka(x), betul: x === jawapan })) }) && semua;
+  }
+  return semua;
+}
+export default { nampak: (n, c) => nampak(+n, c), bilang: (n, c) => bilang(+n, c), banding, angka: (n, c) => angka(+n, c),
+  urut: (n, c) => urut(+n, c), hilang: (n, c) => hilang(+n, c), selepas: (n, c) => jiran('selepas', +n, c), sebelum: (n, c) => jiran('sebelum', +n, c) };

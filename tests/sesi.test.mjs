@@ -39,13 +39,19 @@ test('Tahap 2 dibuka hanya selepas Tahap 1, dan sampai ke ayat', () => {
   assert.ok(mula('huruf:s') > mula('kata:mama')); assert.ok(mula('bilang:6') > mula('angka:1'));
   for (const s of r.sesi) assert.ok(s.langkah.flatMap(l => l.soalan).length <= 24);
 });
+test('Tahap 3 dibuka hanya selepas Tahap 2, dan sampai ke ayat dan garis nombor', () => {
+  const r = jalan(200, () => true, () => true), mula = i => r.k.rekod[i]?.mula;
+  for (const i of ['huruf:n', 'ayat:nasi', 'ayat:tali', 'sendiri:n', 'urut:10', 'sebelum:10']) assert.ok(mula(i), i);
+  assert.ok(mula('huruf:t') > mula('kata:buku')); assert.ok(mula('urut:5') > mula('angka:6')); assert.ok(mula('surih:t') >= mula('huruf:t'));
+  for (const s of r.sesi) assert.ok(s.langkah.flatMap(l => l.soalan).length <= 24);
+});
 test('kemajuan Tahap 1 dikekalkan bila klip Tahap 2 belum lulus', () => {
-  const r = jalan(90, () => true, () => true, i => !i.klip.some(c => /[sk]/.test(c.split(':')[1])));
+  const r = jalan(90, () => true, () => true, i => !i.klip.some(c => /[sktln]/.test(c.split(':')[1])));
   assert.ok(r.k.rekod['kata:bumi']?.dikuasai); assert.ok(!Object.keys(r.k.rekod).some(i => /^(huruf|suku|kata|ayat):.*[sk]/.test(i)));
 });
 test('aktiviti bersama ibu bapa Tahap 2 tidak muncul awal', () => {
   for (let n = 0; n < 20; n++) assert.ok(!LUAR[bina({ rekod: {}, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti].perlu);
-  const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
+  const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H), 'huruf:t': jawab(null, true, H), 'urut:10': jawab(null, true, H) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
 });
 test('ibu bapa memilih Tahap 2 awal: sesi bermula dengan s, kemudian asas yang diperlukan', () => {
   assert.ok(!baharu(bina({ rekod: {}, pilihTahap: 0 }, H, semua)).some(i => tahapApp(CARI[i]) > 1));
@@ -57,6 +63,11 @@ test('ibu bapa memilih Tahap 2 awal: sesi bermula dengan s, kemudian asas yang d
 test('Tahap 1 dipilih semula: Tahap 2 tidak muncul dalam sesi, rekod kekal, dan kembali bila dipilih', () => {
   const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, pilihTahap: 2 }), d = tambahHari(H, 6), ada = s => s.langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) > 1);
   assert.ok(k.rekod['huruf:s']); assert.ok(!ada(bina({ ...k, pilihTahap: 1 }, d, semua))); assert.ok(ada(bina(k, d, semua)));
+});
+test('ibu bapa memilih Tahap 3 awal: sampai ke ayat baharu; Tahap 2 dipilih semula, tidak muncul', () => {
+  const r = jalan(60, () => true, () => true, semua, { rekod: {}, pilihTahap: 3 }); assert.ok(r.k.rekod['huruf:t'] && r.k.rekod['ayat:nasi']);
+  const { k } = jalan(3, () => true, () => true, semua, { rekod: {}, pilihTahap: 3 });
+  assert.ok(!bina({ ...k, pilihTahap: 2 }, tambahHari(H, 6), semua).langkah.flatMap(l => l.soalan).some(q => tahapApp(CARI[q.id]) === 3));
 });
 test('pilih Tahap 1: permulaan ikut turutan biasa, dan anak yang sudah maju kekal dalam Tahap 1', () => {
   assert.deepEqual(baharu(bina({ rekod: {}, pilihTahap: 1 }, H, semua)), baharu(bina(kos(), H, semua)));

@@ -1,4 +1,4 @@
-import { AWAL, AYAT, GAMBAR, PERKATAAN, TEPUK, hurufSetakat, kocok, pilih1, pilihanKata, sukuSetakat } from '../kandungan.js';
+import { AWAL, AYAT, GAMBAR, PERKATAAN, TEPUK, hurufSetakat, kocok, pilih1, pilihanAyat, pilihanKata, sukuSetakat } from '../kandungan.js';
 import { el, papar, pilih, susun, svgKata, tunggu } from '../skrin.js';
 const gambar = w => `<span class="gambar">${GAMBAR[w]}</span>`, hurufLain = (c, n) => kocok(hurufSetakat(c).filter(h => h !== c)).slice(0, n);
 const seiring = (x, a) => (x === 'ba' && a.includes('bi')) || (x === 'bi' && a.includes('ba'));
@@ -61,6 +61,6 @@ async function ayat(a, ctx) {
   }
   if (!ctx.ajar && ctx.giliran % 2) return susun(ctx, { tanya: ['arahan:susunAyat', 'ayat:' + a], kepingan: kata.map(kad), gangguan: [kad(pilih1(['bumi', 'kaki', 'kuku']))] });
   // Ayat dipaparkan tanpa disebut: anak mesti membacanya sendiri.
-  return pilih(ctx, { tanya: 'arahan:bacaAyat', atas: baris, kelas: 'bergambar', pilihan: kocok(Object.keys(AYAT)).map(x => ({ html: cerita(x), label: AYAT[x].join(' '), betul: x === a })) });
+  return pilih(ctx, { tanya: 'arahan:bacaAyat', atas: baris, kelas: 'bergambar', pilihan: pilihanAyat(a).map(x => ({ html: cerita(x), label: AYAT[x].join(' '), betul: x === a })) });
 }
 export default { tepuk: (n, c) => tepuk(+n, c), awal, huruf, suku, kata, ayat };

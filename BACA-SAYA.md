@@ -1,6 +1,6 @@
 # Satu-Satu
 
-App 3M untuk anak di rumah: sesi berpandu kira-kira 10 minit sehari. Versi ini mengandungi Tahap 1 dan 2.
+App 3M untuk anak di rumah: sesi berpandu kira-kira 10 minit sehari. Versi ini mengandungi Tahap 1 hingga 3.
 
 ## Buka pada Mac ini
 

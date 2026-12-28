@@ -418,5 +418,133 @@
  "arahan:tiada": {
   "fail": "arahan-tiada.mp3",
   "cap": "ae27d937ca6c"
+ },
+ "bunyi:t": {
+  "fail": "bunyi-t.mp3",
+  "cap": "be55bd65bb4d"
+ },
+ "bunyi:l": {
+  "fail": "bunyi-l.mp3",
+  "cap": "cd4b5b022f92"
+ },
+ "bunyi:n": {
+  "fail": "bunyi-n.mp3",
+  "cap": "dab0aa47883a"
+ },
+ "suku:ta": {
+  "fail": "suku-ta.mp3",
+  "cap": "b855d4b75ef2"
+ },
+ "suku:tu": {
+  "fail": "suku-tu.mp3",
+  "cap": "44788e3a35f2"
+ },
+ "suku:li": {
+  "fail": "suku-li.mp3",
+  "cap": "943de709dff0"
+ },
+ "suku:la": {
+  "fail": "suku-la.mp3",
+  "cap": "26b677cb3a3e"
+ },
+ "suku:na": {
+  "fail": "suku-na.mp3",
+  "cap": "b9e6ccb97f01"
+ },
+ "suku:ni": {
+  "fail": "suku-ni.mp3",
+  "cap": "0da70e62abd0"
+ },
+ "kata:nasi": {
+  "fail": "kata-nasi.mp3",
+  "cap": "932632c55a1c"
+ },
+ "kata:batu": {
+  "fail": "kata-batu.mp3",
+  "cap": "7ef6b473ae40"
+ },
+ "kata:tali": {
+  "fail": "kata-tali.mp3",
+  "cap": "888ebc40b8f1"
+ },
+ "kata:ini": {
+  "fail": "kata-ini.mp3",
+  "cap": "0a23bfa323cc"
+ },
+ "kata:telur": {
+  "fail": "kata-telur.mp3",
+  "cap": "db7a88ffe9c5"
+ },
+ "kata:tangan": {
+  "fail": "kata-tangan.mp3",
+  "cap": "7f85edccf181"
+ },
+ "kata:tikus": {
+  "fail": "kata-tikus.mp3",
+  "cap": "71f15d983430"
+ },
+ "kata:topi": {
+  "fail": "kata-topi.mp3",
+  "cap": "6b63c21bb4f9"
+ },
+ "kata:lampu": {
+  "fail": "kata-lampu.mp3",
+  "cap": "5376c9fab4db"
+ },
+ "kata:lebah": {
+  "fail": "kata-lebah.mp3",
+  "cap": "83433b35f086"
+ },
+ "kata:lori": {
+  "fail": "kata-lori.mp3",
+  "cap": "8b16547f3ab8"
+ },
+ "kata:lembu": {
+  "fail": "kata-lembu.mp3",
+  "cap": "d29ad80e04e0"
+ },
+ "kata:nanas": {
+  "fail": "kata-nanas.mp3",
+  "cap": "062cd6672206"
+ },
+ "kata:naga": {
+  "fail": "kata-naga.mp3",
+  "cap": "d8ff2154f4f3"
+ },
+ "kata:nenek": {
+  "fail": "kata-nenek.mp3",
+  "cap": "d4ccbd9e27bf"
+ },
+ "ayat:nasi": {
+  "fail": "ayat-nasi.mp3",
+  "cap": "b4c4f2b42d13"
+ },
+ "ayat:batu": {
+  "fail": "ayat-batu.mp3",
+  "cap": "fc71d0f2fb59"
+ },
+ "ayat:tali": {
+  "fail": "ayat-tali.mp3",
+  "cap": "7c4f3bd42927"
+ },
+ "arahan:garis": {
+  "fail": "arahan-garis.mp3",
+  "cap": "ab212d0a8ca3"
+ },
+ "arahan:urut": {
+  "fail": "arahan-urut.mp3",
+  "cap": "e0249b6f67da"
+ },
+ "arahan:hilang": {
+  "fail": "arahan-hilang.mp3",
+  "cap": "4e33be5c2171"
+ },
+ "arahan:selepas": {
+  "fail": "arahan-selepas.mp3",
+  "cap": "07a8412d9a4e"
+ },
+ "arahan:sebelum": {
+  "fail": "arahan-sebelum.mp3",
+  "cap": "9cc473581a22"
  }
 }
