@@ -1,4 +1,4 @@
-import { ITEM, CARI, LUAR, TAHAP_APP, tahapApp } from './kandungan.js';
+import { ITEM, CARI, LUAR, TAHAP_APP } from './kandungan.js';
 import { perluUlang, tahapSelesai } from './jadual.js';
 
 const HAD = { tertunggak: 8, ulang: 8, baharu: { baca: 2, tulis: 1, kira: 1 }, minimum: { baca: 4, tulis: 2, kira: 3 }, lebihan: 3 };
@@ -9,15 +9,16 @@ export function tahapSemasa(kemahiran, rekod) {
   return t;
 }
 
-// Tahap paling tinggi yang dibuka: dicapai oleh anak, atau dibuka awal oleh ibu bapa (keadaan.bukaTahap, contohnya { 2: true }).
-export function tahapDibuka(kemahiran, { rekod, bukaTahap = {} }) {
-  return Math.max(tahapSemasa(kemahiran, rekod), ...Object.keys(TAHAP_APP).filter(n => bukaTahap[n]).map(n => TAHAP_APP[n][kemahiran]));
+// Tahap item yang dibuka: ikut kemajuan anak, atau kekal dalam tahap app yang dipilih oleh ibu bapa (keadaan.pilihTahap, 0 = automatik).
+export function tahapDibuka(kemahiran, { rekod, pilihTahap: n }) {
+  const t = tahapSemasa(kemahiran, rekod); if (!TAHAP_APP[n]) return t;
+  return Math.min(TAHAP_APP[n][kemahiran], Math.max(t, TAHAP_APP[n - 1] ? TAHAP_APP[n - 1][kemahiran] + 1 : 0));
 }
 
 function bolehMula(kemahiran, keadaan, bolehGuna) {
   const { rekod } = keadaan, t = tahapDibuka(kemahiran, keadaan);
   const boleh = ITEM.filter(i => i.kemahiran === kemahiran && i.tahap <= t && !rekod[i.id] && bolehGuna(i) && i.perlu.every(p => rekod[p]?.kotak >= 1));
-  if (t === tahapSemasa(kemahiran, rekod)) return boleh;
+  if (t <= tahapSemasa(kemahiran, rekod)) return boleh;
   // Dibuka awal: dahulukan tahap itu, kemudian asas yang diperlukannya, kemudian yang lain.
   const asas = new Set(), kumpul = i => i.perlu.forEach(p => { if (!asas.has(p)) { asas.add(p); kumpul(CARI[p]); } });
   ITEM.filter(i => i.kemahiran === kemahiran && i.tahap === t).forEach(kumpul);
@@ -28,8 +29,8 @@ function bolehMula(kemahiran, keadaan, bolehGuna) {
 // Membina sesi sehari. mod: 'ulang' dan 'baharu' dikira dalam jadual; 'latihan' tidak.
 export function bina(keadaan, hari, bolehGuna) {
   const { rekod } = keadaan;
-  // Tahap yang ditutup semula oleh ibu bapa (false) tidak diulang selagi anak belum mencapainya; rekodnya disimpan.
-  const ditutup = i => keadaan.bukaTahap?.[tahapApp(i)] === false && i.tahap > tahapDibuka(i.kemahiran, keadaan);
+  // Bila ibu bapa memilih satu tahap, tahap yang lebih tinggi tidak diulang; rekodnya disimpan.
+  const ditutup = i => !!TAHAP_APP[keadaan.pilihTahap] && i.tahap > tahapDibuka(i.kemahiran, keadaan);
   const dibuka = id => CARI[id] && !ditutup(CARI[id]) && bolehGuna(CARI[id]);
   const tertunggak = Object.keys(rekod).filter(id => dibuka(id) && perluUlang(rekod[id], hari))
     .sort((a, b) => rekod[a].tarikhUlang.localeCompare(rekod[b].tarikhUlang));

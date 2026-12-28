@@ -1,6 +1,6 @@
 import { bina } from './sesi.js'; import { jawab, hariIni } from './jadual.js'; import { CARI, LUAR, PERKATAAN, GAMBAR } from './kandungan.js';
 import * as simpanan from './simpan.js'; import * as suara from './suara.js'; import { el, svgKata, tunggu } from './skrin.js'; import { KANCIL, BUAYA, IKON } from './lukisan.js';
-import baca from './aktiviti/baca.js'; import kira from './aktiviti/kira.js'; import tulis from './aktiviti/tulis.js'; import { bukaIbuBapa } from './ibubapa.js';
+import baca from './aktiviti/baca.js'; import kira from './aktiviti/kira.js'; import tulis from './aktiviti/tulis.js'; import { bukaIbuBapa, menuTahap, namaTahap } from './ibubapa.js';
 
 const AKTIVITI = { ...baca, ...kira, ...tulis }, app = document.getElementById('app');
 export const K = { data: simpanan.muat() };
@@ -60,10 +60,10 @@ export function rumah(lompatDari = null) {
   LANDSKAP.forEach(([x, y], i) => { const b = el('div', 'letak-buaya' + (i < n ? ' lepas' : ''), BUAYA); const [px, py] = POTRET[i]; b.style.cssText = `--x:${x}%;--y:${y}%;--px:${px}%;--py:${py}%`; sungai.append(b); });
   const letak = i => { const [x, y] = i >= 5 ? [92, 26] : LANDSKAP[i], [px, py] = i >= 5 ? [74, 13] : POTRET[i]; kancil.style.cssText = `--x:${x}%;--y:${y}%;--px:${px}%;--py:${py}%`; };
   letak(lompatDari ?? n); sungai.append(kancil);
-  const mula = el('button', 'mula-besar', IKON.main), buku = el('button', 'buka-buku', '📖'), ibubapa = el('button', 'ibubapa', 'Ibu bapa');
+  const mula = el('button', 'mula-besar', IKON.main), buku = el('button', 'buka-buku', '📖'), ibubapa = el('button', 'ibubapa', 'Ibu bapa'), tahap = el('button', 'ibubapa pilih-tahap', `Tahap: ${namaTahap().replace('Tahap ', '')}`);
   mula.setAttribute('aria-label', 'Mula'); buku.setAttribute('aria-label', 'Buku Saya'); mula.onclick = () => { mula.disabled = true; langkah(); }; buku.onclick = bukuSaya;
-  skrin('rumah', el('div', 'tebing jauh'), el('div', 'tebing dekat'), sungai, ...(s.siap ? [buku] : [mula]), ibubapa);
-  tahan(ibubapa, pagar);
+  skrin('rumah', el('div', 'tebing jauh'), el('div', 'tebing dekat'), sungai, ...(s.siap ? [buku] : [mula]), tahap, ibubapa);
+  tahan(ibubapa, pagar); tahan(tahap, menuTahap); // Ketikan anak tidak menukar tahap.
   if (lompatDari !== null) { const ini = bertukar; tunggu(350).then(async () => { if (ini !== bertukar) return; letak(n); await suara.sebut(s.siap ? ['arahan:tamat'] : [500, 'n:' + (n + 1 <= 5 ? n + 1 : 5)]); }); }
 }
 function pagar() {
