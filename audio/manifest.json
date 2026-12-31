@@ -546,5 +546,317 @@
  "arahan:sebelum": {
   "fail": "arahan-sebelum.mp3",
   "cap": "9cc473581a22"
+ },
+ "bunyi:o": {
+  "fail": "bunyi-o.mp3",
+  "cap": "2e507096b731"
+ },
+ "bunyi:d": {
+  "fail": "bunyi-d.mp3",
+  "cap": "ef4fc3aaafe0"
+ },
+ "bunyi:p": {
+  "fail": "bunyi-p.mp3",
+  "cap": "8cd688e258eb"
+ },
+ "bunyi:r": {
+  "fail": "bunyi-r.mp3",
+  "cap": "9522c2236c00"
+ },
+ "bunyi:g": {
+  "fail": "bunyi-g.mp3",
+  "cap": "eb880a912bfe"
+ },
+ "bunyi:h": {
+  "fail": "bunyi-h.mp3",
+  "cap": "f0dde4a60ad9"
+ },
+ "suku:bo": {
+  "fail": "suku-bo.mp3",
+  "cap": "47f3df5ed70a"
+ },
+ "suku:da": {
+  "fail": "suku-da.mp3",
+  "cap": "da18a5066ff1"
+ },
+ "suku:du": {
+  "fail": "suku-du.mp3",
+  "cap": "3bd5a3adbfdf"
+ },
+ "suku:pi": {
+  "fail": "suku-pi.mp3",
+  "cap": "3115f838211f"
+ },
+ "suku:to": {
+  "fail": "suku-to.mp3",
+  "cap": "2b9f987f1f89"
+ },
+ "suku:ko": {
+  "fail": "suku-ko.mp3",
+  "cap": "cee7a78b8793"
+ },
+ "suku:pa": {
+  "fail": "suku-pa.mp3",
+  "cap": "3cd8d82b2683"
+ },
+ "suku:ti": {
+  "fail": "suku-ti.mp3",
+  "cap": "1c7799266b7a"
+ },
+ "suku:ro": {
+  "fail": "suku-ro.mp3",
+  "cap": "cc6208fb2265"
+ },
+ "suku:ru": {
+  "fail": "suku-ru.mp3",
+  "cap": "587000d692cf"
+ },
+ "suku:lo": {
+  "fail": "suku-lo.mp3",
+  "cap": "03c2e5cde7f2"
+ },
+ "suku:ri": {
+  "fail": "suku-ri.mp3",
+  "cap": "33d5408408c0"
+ },
+ "suku:gi": {
+  "fail": "suku-gi.mp3",
+  "cap": "b4a1be308cf1"
+ },
+ "suku:gu": {
+  "fail": "suku-gu.mp3",
+  "cap": "00424b92587e"
+ },
+ "suku:hu": {
+  "fail": "suku-hu.mp3",
+  "cap": "1bda9a0f15ee"
+ },
+ "suku:ha": {
+  "fail": "suku-ha.mp3",
+  "cap": "129fe7e279b6"
+ },
+ "kata:pipi": {
+  "fail": "kata-pipi.mp3",
+  "cap": "dcd528d5315d"
+ },
+ "kata:kopi": {
+  "fail": "kata-kopi.mp3",
+  "cap": "11e42f9340ec"
+ },
+ "kata:oren": {
+  "fail": "kata-oren.mp3",
+  "cap": "35f657eaad64"
+ },
+ "kata:otak": {
+  "fail": "kata-otak.mp3",
+  "cap": "2c677bfae166"
+ },
+ "kata:orang": {
+  "fail": "kata-orang.mp3",
+  "cap": "d9f4908e5766"
+ },
+ "kata:ombak": {
+  "fail": "kata-ombak.mp3",
+  "cap": "a169009f0a15"
+ },
+ "kata:dadu": {
+  "fail": "kata-dadu.mp3",
+  "cap": "f8baa66bc1bd"
+ },
+ "kata:daun": {
+  "fail": "kata-daun.mp3",
+  "cap": "ae7a8a5180a2"
+ },
+ "kata:duit": {
+  "fail": "kata-duit.mp3",
+  "cap": "e738554e9ef9"
+ },
+ "kata:pisang": {
+  "fail": "kata-pisang.mp3",
+  "cap": "b781d73d5e2c"
+ },
+ "kata:payung": {
+  "fail": "kata-payung.mp3",
+  "cap": "c8dbd3acb07b"
+ },
+ "kata:pintu": {
+  "fail": "kata-pintu.mp3",
+  "cap": "98440e60c2af"
+ },
+ "kata:pokok": {
+  "fail": "kata-pokok.mp3",
+  "cap": "39601a346263"
+ },
+ "kata:roti": {
+  "fail": "kata-roti.mp3",
+  "cap": "add139ef8240"
+ },
+ "kata:rusa": {
+  "fail": "kata-rusa.mp3",
+  "cap": "8c35d4a6a3d5"
+ },
+ "kata:gigi": {
+  "fail": "kata-gigi.mp3",
+  "cap": "38d03b58a0be"
+ },
+ "kata:bahu": {
+  "fail": "kata-bahu.mp3",
+  "cap": "c984cb2c3f95"
+ },
+ "kata:lagu": {
+  "fail": "kata-lagu.mp3",
+  "cap": "0ff301883886"
+ },
+ "kata:rumah": {
+  "fail": "kata-rumah.mp3",
+  "cap": "07ca5bb81c78"
+ },
+ "kata:robot": {
+  "fail": "kata-robot.mp3",
+  "cap": "07d7a66df7e0"
+ },
+ "kata:gajah": {
+  "fail": "kata-gajah.mp3",
+  "cap": "e2b5f1fae4a7"
+ },
+ "kata:gitar": {
+  "fail": "kata-gitar.mp3",
+  "cap": "2a8db7e33f7c"
+ },
+ "kata:gunting": {
+  "fail": "kata-gunting.mp3",
+  "cap": "9182a91139ba"
+ },
+ "kata:gunung": {
+  "fail": "kata-gunung.mp3",
+  "cap": "5b15a4b44059"
+ },
+ "kata:hidung": {
+  "fail": "kata-hidung.mp3",
+  "cap": "24094513482a"
+ },
+ "kata:hujan": {
+  "fail": "kata-hujan.mp3",
+  "cap": "3b8770d0a94d"
+ },
+ "kata:harimau": {
+  "fail": "kata-harimau.mp3",
+  "cap": "9bb8cc0b169f"
+ },
+ "kata:hadiah": {
+  "fail": "kata-hadiah.mp3",
+  "cap": "3b7bee10ba3a"
+ },
+ "ayat:bola": {
+  "fail": "ayat-bola.mp3",
+  "cap": "704b2c1bc0ba"
+ },
+ "ayat:kuda": {
+  "fail": "ayat-kuda.mp3",
+  "cap": "66df41af5c2c"
+ },
+ "ayat:ibu": {
+  "fail": "ayat-ibu.mp3",
+  "cap": "23064e8a9cfa"
+ },
+ "ayat:kopi": {
+  "fail": "ayat-kopi.mp3",
+  "cap": "3b89308affd3"
+ },
+ "ayat:roti": {
+  "fail": "ayat-roti.mp3",
+  "cap": "c0b638104a7d"
+ },
+ "ayat:rusa": {
+  "fail": "ayat-rusa.mp3",
+  "cap": "0538b726f7c3"
+ },
+ "ayat:lori": {
+  "fail": "ayat-lori.mp3",
+  "cap": "0aab1f38f48e"
+ },
+ "ayat:mama": {
+  "fail": "ayat-mama.mp3",
+  "cap": "db04ae6ccfe8"
+ },
+ "arahan:iniKecil": {
+  "fail": "arahan-iniKecil.mp3",
+  "cap": "39ee1a593b58"
+ },
+ "arahan:iniBesar": {
+  "fail": "arahan-iniBesar.mp3",
+  "cap": "913069cdd452"
+ },
+ "arahan:cariBesar": {
+  "fail": "arahan-cariBesar.mp3",
+  "cap": "a2c12f2108de"
+ },
+ "arahan:cariKecil": {
+  "fail": "arahan-cariKecil.mp3",
+  "cap": "261de5e0e063"
+ },
+ "arahan:dan": {
+  "fail": "arahan-dan.mp3",
+  "cap": "35402b0c1432"
+ },
+ "arahan:gabung": {
+  "fail": "arahan-gabung.mp3",
+  "cap": "739a4def0a0e"
+ },
+ "arahan:semuanyaAda": {
+  "fail": "arahan-semuanyaAda.mp3",
+  "cap": "17068e7eceed"
+ },
+ "arahan:sembunyi": {
+  "fail": "arahan-sembunyi.mp3",
+  "cap": "1a78a1ad1c0c"
+ },
+ "arahan:dalamBakul": {
+  "fail": "arahan-dalamBakul.mp3",
+  "cap": "a53be02204e7"
+ },
+ "arahan:ikan": {
+  "fail": "arahan-ikan.mp3",
+  "cap": "b2ed5ca5f67b"
+ },
+ "arahan:anakAyam": {
+  "fail": "arahan-anakAyam.mp3",
+  "cap": "82caea6e65ba"
+ },
+ "arahan:biskut": {
+  "fail": "arahan-biskut.mp3",
+  "cap": "24d0c8881837"
+ },
+ "arahan:burung": {
+  "fail": "arahan-burung.mp3",
+  "cap": "79444bea1478"
+ },
+ "arahan:pisang": {
+  "fail": "arahan-pisang.mp3",
+  "cap": "3c3f30386dda"
+ },
+ "arahan:datangLagi": {
+  "fail": "arahan-datangLagi.mp3",
+  "cap": "067949fa4f56"
+ },
+ "arahan:letakLagi": {
+  "fail": "arahan-letakLagi.mp3",
+  "cap": "e976a4b9b381"
+ },
+ "arahan:terbang": {
+  "fail": "arahan-terbang.mp3",
+  "cap": "582005d96968"
+ },
+ "arahan:monyetAmbil": {
+  "fail": "arahan-monyetAmbil.mp3",
+  "cap": "101ffcb5da89"
+ },
+ "arahan:ibuMakan": {
+  "fail": "arahan-ibuMakan.mp3",
+  "cap": "9b8dc5b7eb3d"
+ },
+ "arahan:tinggal": {
+  "fail": "arahan-tinggal.mp3",
+  "cap": "1edf60d984e8"
  }
 }
