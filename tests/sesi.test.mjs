@@ -45,13 +45,22 @@ test('Tahap 3 dibuka hanya selepas Tahap 2, dan sampai ke ayat dan garis nombor'
   assert.ok(mula('huruf:t') > mula('kata:buku')); assert.ok(mula('urut:5') > mula('angka:6')); assert.ok(mula('surih:t') >= mula('huruf:t'));
   for (const s of r.sesi) assert.ok(s.langkah.flatMap(l => l.soalan).length <= 24);
 });
+test('Tahap 4 dan 5 dibuka ikut turutan, sampai ke ayat, huruf besar dan cerita', () => {
+  const r = jalan(400, () => true, () => true), mula = i => r.k.rekod[i]?.mula;
+  for (const i of ITEM) assert.ok(mula(i.id), i.id);
+  assert.ok(mula('awal:o') > mula('ayat:tali')); assert.ok(mula('awal:r') > mula('besar:p')); assert.ok(mula('gabung:3') > mula('urut:10')); assert.ok(mula('tambah:3') > mula('pisah:5')); assert.ok(mula('surih:o') >= mula('huruf:o'));
+  for (const s of r.sesi) assert.ok(s.langkah.flatMap(l => l.soalan).length <= 24);
+});
+test('ibu bapa memilih Tahap 4 atau 5 awal: sampai ke perkataan dan ayat baharu', () => {
+  for (const [n, h, a] of [[4, 'huruf:o', 'ayat:bola'], [5, 'huruf:r', 'ayat:roti']]) { const { k } = jalan(80, () => true, () => true, semua, { rekod: {}, pilihTahap: n }); assert.ok(k.rekod[h] && k.rekod[a], a); assert.ok(n === 5 || !Object.keys(k.rekod).some(i => tahapApp(CARI[i]) > n)); }
+});
 test('kemajuan Tahap 1 dikekalkan bila klip Tahap 2 belum lulus', () => {
-  const r = jalan(90, () => true, () => true, i => !i.klip.some(c => /[sktln]/.test(c.split(':')[1])));
+  const r = jalan(90, () => true, () => true, i => !i.klip.some(c => /[^amibu]/.test(c.split(':')[1])));
   assert.ok(r.k.rekod['kata:bumi']?.dikuasai); assert.ok(!Object.keys(r.k.rekod).some(i => /^(huruf|suku|kata|ayat):.*[sk]/.test(i)));
 });
 test('aktiviti bersama ibu bapa Tahap 2 tidak muncul awal', () => {
   for (let n = 0; n < 20; n++) assert.ok(!LUAR[bina({ rekod: {}, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti].perlu);
-  const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H), 'huruf:t': jawab(null, true, H), 'urut:10': jawab(null, true, H) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
+  const s = new Set(); for (let n = 0; n < 20; n++) s.add(bina({ rekod: { 'huruf:s': jawab(null, true, H), 'bilang:10': jawab(null, true, H), 'huruf:t': jawab(null, true, H), ...Object.fromEntries(LUAR.filter(a => a.perlu).map(a => [a.perlu, jawab(null, true, H)])) }, kiraanSesi: n }, H, semua).langkah.at(-1).aktiviti); assert.equal(s.size, LUAR.length);
 });
 test('ibu bapa memilih Tahap 2 awal: sesi bermula dengan s, kemudian asas yang diperlukan', () => {
   assert.ok(!baharu(bina({ rekod: {}, pilihTahap: 0 }, H, semua)).some(i => tahapApp(CARI[i]) > 1));

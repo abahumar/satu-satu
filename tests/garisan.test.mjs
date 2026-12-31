@@ -29,3 +29,8 @@ test('Tahap 3: bentuk yang serupa tidak tertukar semasa menulis sendiri', () => 
   assert.ok(semak(BENTUK.l, [[{ x: 50, y: 10 }, { x: 50, y: 100 }]], 'sendiri').lulus, 'l tanpa ekor diterima');
 });
 test('Tahap 2: garis lurus tidak diterima sebagai surihan', () => { for (const id of ['s', 'k', '0', '6', '8', '9']) assert.equal(semak(BENTUK[id], BENTUK.condong, 'surih').lulus, false, id); });
+test('Tahap 4 dan 5: bentuk yang serupa tidak tertukar semasa menulis sendiri', () => {
+  for (const [a, b] of ['oa', 'ou', 'o6', 'ao', 'ad', 'da', 'db', 'bd', 'dp', 'pb', 'bp', 'p9', 'rn', 'nr', 'rp', 'np', 'ga', 'g9', '9g', 'ag', 'hn', 'nh', 'hb', 'bh', 'hk', 'kh', 'kp', 'uo']) assert.equal(semak(BENTUK[a], BENTUK[b], 'sendiri').lulus, false, `${a} ditulis ${b}`);
+  for (const c of 'odprgh') for (const mod of ['surih', 'pudar', 'sendiri']) assert.ok(semak(BENTUK[c], ubah(BENTUK[c], (p) => ({ x: p.x * .9 + 6 + Math.sin(p.y / 7) * 2, y: p.y * .95 + 3 })), mod).lulus, `${c} ${mod}`);
+  for (const c of 'odprgh') assert.equal(semak(BENTUK[c], BENTUK.condong, 'surih').lulus, false, c);
+});
