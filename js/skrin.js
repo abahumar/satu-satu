@@ -10,7 +10,9 @@ export function svgKata(teks, { bentuk = BENTUK, kelas = '' } = {}) {
     const s = bentuk[c] || BENTUK[c], xs = s.flat().map(p => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs);
     d += laluan(s.map(g => g.map(p => ({ x: p.x - x0 + x, y: p.y })))); x += x1 - x0 + 25;
   }
-  return `<svg class="aksara ${kelas}" viewBox="0 0 ${(x - 16).toFixed(0)} 112" role="img" aria-label="${teks}"><path d="${d}"/></svg>`;
+  // p dan g turun di bawah garis dasar, jadi kotaknya lebih tinggi; --k mengekalkan saiz hurufnya.
+  const turun = /[pg]/.test(teks);
+  return `<svg class="aksara ${kelas}${turun ? ' turun' : ''}" viewBox="0 0 ${(x - 16).toFixed(0)} ${turun ? 137 : 112}" role="img" aria-label="${teks}"><path d="${d}"/></svg>`;
 }
 const LIMA = (y, n) => Array.from({ length: n }, (_, i) => [12 + i * 19, y]); // Lebih daripada lima: sebaris lima dan bakinya di bawah.
 const TITIK = { 0: [], 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]] };
@@ -26,13 +28,13 @@ export function papar(ctx, ...nod) { ctx.akar.replaceChildren(...nod.filter(Bool
 const pujian = ctx => ctx.sebut(Math.random() < .5 ? 'arahan:bagus' : 'arahan:bagus2');
 
 // Satu soalan pilihan. Memulangkan true hanya jika betul pada percubaan pertama.
-export function pilih(ctx, { tanya, atas, pilihan, kelas = '' }) {
-  return new Promise(res => {
-    const kotak = el('div', `pilihan ${kelas}`); let salah = 0, kunci = true;
+export function pilih(ctx, { tanya, atas, pilihan, kelas = '', semula = tanya }) {
+  return new Promise(res => { // semula: soalan penuh bila diulang, selepas cerita dimainkan sekali.
+    const kotak = el('div', `pilihan ${kelas}`); let salah = 0, kunci = true, kali = 0;
     const butang = pilihan.map(p => { const b = el('button', 'jubin', p.html); b.setAttribute('aria-label', p.label); b.onclick = () => tekan(p, b); kotak.append(b); return b; });
     papar(ctx, atas && (atas instanceof Node ? atas : el('div', 'atas', atas)), kotak);
     ctx.arah(async () => {
-      if (!await ctx.sebut(tanya)) return;
+      if (!await ctx.sebut(kali++ ? semula : tanya)) return;
       for (const [i, p] of pilihan.entries()) if (p.klip && !butang[i].disabled) { butang[i].classList.add('sebut'); const terus = await ctx.sebut(p.klip); butang[i].classList.remove('sebut'); if (!terus) return; }
     });
     setTimeout(() => { kunci = false; }, 400);
@@ -43,7 +45,7 @@ export function pilih(ctx, { tanya, atas, pilihan, kelas = '' }) {
       salah++; ctx.tersilap(); b.disabled = true;
       const tinggal = pilihan.filter((q, i) => !q.betul && !butang[i].disabled).length;
       if (salah >= 2 || !tinggal) { butang.forEach((x, i) => { if (pilihan[i].betul) x.classList.add('bersama'); else x.disabled = true; }); ctx.sebut('arahan:bersama'); }
-      else ctx.sebut(['arahan:cubaLagi', ...[].concat(tanya)]);
+      else ctx.sebut(['arahan:cubaLagi', ...[].concat(semula)]);
     }
   });
 }

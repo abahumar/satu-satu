@@ -4,7 +4,7 @@ const anakPanah = s => s.map((g, n) => { if (g.length < 2) return ''; const r = 
 
 function kertas(ctx, c, mod) {
   const s = BENTUK[c], aksara = c.length === 1, bungkus = el('div', 'kertas ' + mod);
-  bungkus.innerHTML = `<svg viewBox="0 0 100 125" aria-label="Ruang menulis"><g class="baris">${aksara ? '<path d="M0 10H100M0 100H100"/><path class="putus" d="M0 50H100"/>' : ''}</g>${mod === 'sendiri' ? '' : `<path class="panduan" d="${laluan(s)}"/>${mod === 'surih' ? anakPanah(s) : ''}`}<path class="contoh"/><path class="dakwat"/><circle class="mula" r="5"/></svg>`;
+  bungkus.innerHTML = `<svg viewBox="0 0 100 ${/[pg]/.test(c) && aksara ? 140 : 125}" aria-label="Ruang menulis"><g class="baris">${aksara ? '<path d="M0 10H100M0 100H100"/><path class="putus" d="M0 50H100"/>' : ''}</g>${mod === 'sendiri' ? '' : `<path class="panduan" d="${laluan(s)}"/>${mod === 'surih' ? anakPanah(s) : ''}`}<path class="contoh"/><path class="dakwat"/><circle class="mula" r="5"/></svg>`;
   const padam = el('button', 'padam', IKON.pemadam); padam.setAttribute('aria-label', 'Padam tulisan'); papar(ctx, bungkus, padam);
   return { svg: bungkus.firstChild, padam };
 }
