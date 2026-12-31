@@ -9,7 +9,7 @@ t('bunyi:m', 'bunyi', 'mmm', 'mː'); t('bunyi:b', 'bunyi', 'beh', 'bə');
 t('bunyi:s', 'bunyi', 'sss', 'sː'); t('bunyi:k', 'bunyi', 'keh', 'kə');
 t('bunyi:t', 'bunyi', 'teh', 'tə'); t('bunyi:l', 'bunyi', 'lll', 'lː'); t('bunyi:n', 'bunyi', 'nnn', 'nː');
 t('bunyi:o', 'bunyi', 'o', 'o'); t('bunyi:d', 'bunyi', 'deh', 'də'); t('bunyi:p', 'bunyi', 'peh', 'pə'); t('bunyi:r', 'bunyi', 'rrr', 'rː'); t('bunyi:g', 'bunyi', 'geh', 'ɡə'); t('bunyi:h', 'bunyi', 'heh', 'hə');
-for (const s of SUKU) t('suku:' + s, 'suku', s, s.replace('g', 'ɡ')); // ɡ ialah simbol IPA.
+for (const s of SUKU) t('suku:' + s, 'suku', s, s.replace('g', 'ɡ')); // ɡ ialah simbol IPA. Jangan jana semula gi, du, gu, ru: bunyinya dipotong daripada gigi, sudu, lagu, rusa.
 
 for (const w of ['ibu', 'mama', 'ubi', 'bumi', 'bas', 'jam', 'bola', 'ikan', 'kereta', 'kelapa', 'ayam', 'api', 'awan', 'itik', 'ular', 'udang', 'mata', 'mangga', 'madu', 'baju', 'buku', 'bulan', 'susu', 'kaki', 'kuku', 'suka', 'sudu', 'semut', 'singa', 'kucing', 'kuda',
   'nasi', 'batu', 'tali', 'ini', 'telur', 'tangan', 'tikus', 'topi', 'lampu', 'lebah', 'lori', 'lembu', 'nanas', 'naga', 'nenek',
